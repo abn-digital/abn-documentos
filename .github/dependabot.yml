@@ -1,0 +1,7 @@
+# El repo no tiene dependencias de Python ni de Node: los scripts usan solo la biblioteca estándar.
+# Dependabot mantiene al día las acciones del workflow de revisión.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }

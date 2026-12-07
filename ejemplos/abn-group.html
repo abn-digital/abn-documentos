@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ABN: cómo armar un documento con Claude</title>
+<meta name="description" content="Guía del sistema de documentos de ABN: cómo funciona la skill, las cuatro marcas, los bloques y cómo instalarla." />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="generator" content="documento-abn" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="ABN Group" />
+<meta property="og:locale" content="es_AR" />
+<meta property="og:title" content="ABN: cómo armar un documento con Claude" />
+<meta property="og:description" content="Guía del sistema de documentos de ABN: cómo funciona la skill, las cuatro marcas, los bloques y cómo instalarla." />
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwMDJGQTEiLz48c3ZnIHg9IjEzIiB5PSIxMiIgd2lkdGg9IjM4IiBoZWlnaHQ9IjQwIiB2aWV3Qm94PSIxNzQuMCAxNTcuOCA2NTIuMSA2ODQuNCI+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTI0NS4wOSwzNjEuOTNjLjE4LDY3Ljg3LDU3Ljc2LDEyNC4wMSwxMjQuMjEsMTI0LjNsNDYuNTctMS45NmMxNS43NS4wNywyOC43NCw5LjM2LDMzLjU1LDIyLjI1LDUuNzMsMTUuMzUsMS45MywzMC44My0xMS4zNyw0MS40NmwtMjQ4LjY0LDE5OC42N2MtNS4yNCw0LjE5LTguNDIsMTAuMy04LjQyLDE2LjdsLS4yOSwyOC4yNGMtLjYyLDI5LjUzLDE3LjE0LDQzLjg5LDI4LjQsNDMuODdsMTY5LjcyLS45LDQzMC4xNy0zMTAuMjhjNC45My0zLjk0LDcuOTQtMTAuNjEsNy45NC0xNi41NGwyLjQxLTgzLjAyYzAtMTEuMjctOC0yMC4xNi0xOS41My0yMC4xNmwtMjMwLjU2LjEyYy0zMi4zLjAyLTU2LjM1LTIzLjUyLTU2LjMzLTU1LjgxbC4wOC0xNjQuMzVjMC0xMS4xOC04LjEtMjAtMTkuNzEtMjBsLTIyOC44MiwyLjQxYy0xMC41NywwLTE5Ljg1LDcuNTEtMTkuODMsMTguMTlsLjQ2LDE3Ni44WiIvPjwvc3ZnPjwvc3ZnPg==" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..600&family=Inter+Tight:wght@300..600&display=swap" rel="stylesheet" />
+<style>
+/* Documentos ABN · diseño de bloques. Base común de las cuatro marcas: los colores de cada una están en marcas.json y armar.py los agrega después de esta hoja. */
+:root{
+  --blue:#002FA1; --blue-d:#001E70; --blue-l:#2B5BE6; --blue-t:#002FA1; --hot:#002FA1; --blue-50:#EEF2FC; --blue-100:#DDE6FB;
+  --ink:#0A1633; --ink-2:#465069; --gray:#646D82; --line:#E5E9F1; --bg:#FFFFFF; --bg-2:#F5F7FB;
+  --glow-a:rgba(43,91,230,.75); --glow-b:rgba(120,150,255,.45);
+  --cal-1:#DDE6FB; --cal-2:#F3DDAE; --cal-3:#CDEBD9;
+  --red:#A3241A; --red-50:#FCE9E7; --amber:#7A4F00; --amber-50:#FFF3DC; --amber-100:#F3DDAE; --green:#1E6B43; --green-50:#E6F4EC;
+  --ease:cubic-bezier(.16,1,.3,1); --r:24px;
+  --disp:'Inter Tight','Inter',system-ui,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+::selection{background:var(--blue-100)}
+h1,h2,h3,h4{font-family:var(--disp);font-weight:500;letter-spacing:-.035em;line-height:1.02}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,64px)}
+code{font-family:var(--mono);font-size:.86em;background:var(--bg-2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;overflow-wrap:anywhere}
+.blue code{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.22);color:#fff}
+.lnk{color:var(--blue-t);border-bottom:1px solid currentColor}
+.blue .lnk{color:#fff}
+
+
+/* Barra */
+.top{position:fixed;inset:0 0 auto 0;z-index:50;height:76px;display:flex;align-items:center;color:#fff;transition:background .4s,color .4s,box-shadow .4s}
+.top.light{color:var(--ink);background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{height:28px;width:auto}
+.brand img.ic{height:17px}
+.brand .x{font-size:13px;opacity:.5}
+.brand .cl{font-family:var(--disp);font-size:17px;font-weight:500;letter-spacing:-.02em;white-space:nowrap}
+.brand .on-light{display:none}
+.top.light .brand .on-light{display:block}.top.light .brand .on-blue{display:none}
+.menu{display:flex;align-items:center;gap:24px;font-size:14px}
+.menu a{opacity:.72;transition:opacity .3s}
+.menu a:hover,.menu a.on{opacity:1}
+.pill{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 20px 0 16px;border-radius:999px;font-size:14.5px;font-weight:500;border:none;cursor:pointer;font-family:inherit;transition:transform .4s var(--ease),background .3s,color .3s}
+.pill:hover{transform:translateY(-2px)}
+.pill i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.pill.w{background:#fff;color:var(--blue-t)}
+.top .pill{height:38px;font-size:13.5px}
+.top:not(.light) .pill{background:#fff;color:var(--blue-t)}
+.top.light .pill{background:var(--blue);color:#fff}
+.prog{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--hot);transform-origin:0 50%;transform:scaleX(0);opacity:0;transition:opacity .4s}
+.top.light .prog{opacity:1}
+@media screen and (max-width:1060px){.menu a{display:none}}
+
+/* Bloques */
+.sec{position:relative;padding:clamp(96px,13vh,150px) 0}
+.soft{background:var(--bg-2)}
+.blue{position:relative;color:#fff;background:
+  radial-gradient(70% 80% at 96% 110%,var(--glow-a),transparent 64%),
+  radial-gradient(60% 60% at 55% 18%,var(--glow-b),transparent 70%),
+  radial-gradient(70% 70% at 0% 0%,var(--blue-d),transparent 70%),var(--blue);
+  margin:0 12px;border-radius:32px;overflow:hidden}
+.blue::after{content:"";position:absolute;inset:0;background-image:var(--grain);opacity:.09;mix-blend-mode:overlay;pointer-events:none}
+.blue > *{position:relative;z-index:1}
+.lab{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--ink-2)}
+.lab::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--hot)}
+.lab b{font-weight:500;color:var(--blue-t)}
+.blue .lab{color:rgba(255,255,255,.9)}.blue .lab::before{background:#fff}.blue .lab b{color:#fff}
+h2{font-size:clamp(34px,4.6vw,64px);margin-top:24px;max-width:20ch}
+h2 .g{color:var(--hot)}
+.blue h2 .g{color:rgba(255,255,255,.62)}
+.lead{font-size:clamp(17px,1.5vw,20px);color:var(--ink-2);margin-top:22px;max-width:640px;font-weight:300}
+.blue .lead{color:#fff}
+.head{margin-bottom:clamp(48px,6vw,80px)}
+.sub{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:clamp(72px,9vw,110px) 0 28px}
+.sub h3{font-size:clamp(26px,2.8vw,38px)}
+.sub h3 .g{color:var(--hot)}
+.blue .sub h3 .g{color:rgba(255,255,255,.55)}
+.sub p{font-size:15px;color:var(--ink-2);max-width:520px}
+.blue .sub p{color:rgba(255,255,255,.85)}
+.fine{font-size:14px;color:var(--ink-2);margin-top:16px;max-width:760px}
+
+/* Aparición */
+[data-r]{opacity:0;transform:translateY(34px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease);transition-delay:calc(var(--d,0) * 90ms)}
+[data-r].in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){[data-r]{opacity:1;transform:none;transition:none}}
+
+/* Hero */
+.hero{min-height:min(calc(100svh - 110px),900px);margin-top:12px;display:flex;align-items:flex-end;padding:clamp(100px,14svh,140px) 0 clamp(32px,5svh,64px)}
+.hero .wrap{width:100%}
+.hero h1{font-size:clamp(36px,min(5vw,7.6svh),82px);letter-spacing:-.05em;line-height:.96;max-width:18ch;margin-top:clamp(16px,3svh,28px)}
+.hero h1 .g{color:rgba(255,255,255,.62)}
+.hero .lead{max-width:680px;text-wrap:pretty}
+.hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:clamp(22px,3.6svh,44px);border-top:1px solid rgba(255,255,255,.22);padding-top:clamp(16px,2.4svh,24px)}
+.hstats b{display:block;font-family:var(--disp);font-size:clamp(28px,min(3vw,5.4svh),44px);font-weight:400;letter-spacing:-.045em;line-height:1}
+.hstats span{display:block;font-size:14px;margin-top:8px;color:#fff}
+.hstats em{display:block;font-style:normal;font-size:13px;color:rgba(255,255,255,.82);margin-top:2px}
+.docmeta{font-size:13px;color:rgba(255,255,255,.86);margin-top:clamp(14px,2.4svh,24px);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.docmeta b{font-weight:500;color:#fff}
+.docmeta .chip{font-size:12px;font-weight:500;color:#fff;background:none;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 11px}
+.globe{--gs:min(52vw,80svh,680px);position:absolute;right:-6vw;top:40%;width:var(--gs);aspect-ratio:1;transform:translateY(-50%);perspective:1800px;pointer-events:none;z-index:0}
+.g3{position:absolute;inset:0;transform-style:preserve-3d;animation:spin 46s linear infinite}
+.g3 i{position:absolute;inset:0;border:1px solid rgba(255,255,255,.24);border-radius:50%;transform:rotateY(calc(var(--i) * 15deg))}
+.g3 b{position:absolute;left:50%;top:50%;width:var(--w);height:var(--w);border:1px solid rgba(255,255,255,.15);border-radius:50%;transform:translate(-50%,-50%) rotateX(90deg) translateZ(var(--z))}
+@keyframes spin{from{transform:rotateX(-16deg) rotateY(0)}to{transform:rotateX(-16deg) rotateY(360deg)}}
+
+/* Datos en cuatro columnas, con fuente */
+.quad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.quad > div{border-top:1px solid var(--line);padding-top:20px}
+.quad .n{font-family:var(--disp);font-size:14.5px;color:var(--blue-t)}
+.quad b{display:block;font-family:var(--disp);font-size:24px;font-weight:500;letter-spacing:-.03em;line-height:1.15;margin-top:10px}
+.quad span{display:block;font-size:15px;color:var(--ink-2);margin-top:8px;font-weight:300}
+.quad em.src{display:block;font-style:normal;font-size:12.5px;color:var(--gray);margin-top:10px}
+
+/* Tarjetas */
+.inc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.inc.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.inc > div{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:clamp(22px,2.4vw,30px);transition:border-color .4s}
+.inc > div:hover{border-color:var(--blue-100)}
+.inc .n{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-family:var(--disp);font-size:14.5px;color:var(--blue-t)}
+.inc h4{font-size:22px;margin-top:10px}
+.inc p{font-size:15px;color:var(--ink-2);margin-top:10px;font-weight:300}
+.bl b{display:block;font-size:13.5px;font-weight:500;color:var(--blue-t);margin-top:18px}
+.bl b:first-child{margin-top:0}
+.bl p{font-size:15px;color:var(--ink-2);margin-top:6px;font-weight:300}
+.inc .bl{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.ref{margin-top:28px;border:1px solid var(--blue-100);background:var(--blue-50);border-radius:var(--r);padding:clamp(20px,2.6vw,30px)}
+.ref .t{font-size:13.5px;font-weight:500;color:var(--blue-t)}
+.ref p{font-size:16px;color:var(--ink);margin-top:8px;max-width:900px}
+.ref.lim{border-color:var(--amber-100);background:var(--amber-50)}
+.ref.lim .t{color:var(--amber)}
+.blue .ref{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2)}
+.blue .ref .t{color:#fff}.blue .ref p{color:rgba(255,255,255,.88)}
+
+/* Incluido y fuera, hoy y objetivo */
+.cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px clamp(28px,4vw,56px)}
+.cols2 h4{font-size:19px;display:flex;align-items:center;gap:10px}
+.cols2 h4::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.cols2 > div.no h4::before{background:var(--gray)}
+.cols2 ul{list-style:none;margin-top:14px}
+.cols2 li{font-size:15px;color:var(--ink-2);padding:12px 0;border-top:1px solid var(--line);line-height:1.5}
+.blue .cols2 h4::before{background:#fff}.blue .cols2 > div.no h4::before{background:rgba(255,255,255,.45)}
+.blue .cols2 li{color:rgba(255,255,255,.92);border-color:rgba(255,255,255,.2)}
+.tools{display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap;margin-top:36px;padding-top:22px;border-top:1px solid var(--line)}
+.tools .k{font-size:14px;color:var(--ink-2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-block;font-size:12.5px;font-weight:500;line-height:1.3;border-radius:999px;padding:5px 12px;border:1px solid var(--line);background:#fff;color:var(--ink-2)}
+
+/* Severidad y estados */
+.sev,.badge,.own{display:inline-block;font-family:'Inter',sans-serif;font-size:12px;font-weight:500;line-height:1.3;letter-spacing:0;border-radius:999px;padding:4px 11px;white-space:nowrap}
+.sev.h{background:var(--red-50);color:var(--red)}
+.sev.m{background:var(--amber-50);color:var(--amber)}
+.sev.l{background:var(--bg-2);color:var(--ink-2);box-shadow:inset 0 0 0 1px var(--line)}
+.badge.ok{background:var(--green-50);color:var(--green)}
+.badge.val{background:var(--blue-50);color:var(--blue-t)}
+.badge.pau{background:var(--amber-50);color:var(--amber)}
+.badge.out{background:var(--bg-2);color:var(--ink-2);box-shadow:inset 0 0 0 1px var(--line)}
+.own{background:var(--blue-50);color:var(--blue-t)}
+.sevkey{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:28px}
+.sevkey > div{display:flex;align-items:baseline;gap:12px;border-top:1px solid var(--line);padding-top:16px;font-size:14.5px;color:var(--ink-2)}
+
+/* Tablas */
+.tw{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:var(--r)}
+.tbl{width:100%;border-collapse:collapse;font-size:14.5px}
+.tbl th{font-weight:500;font-size:13px;color:var(--gray);text-align:left;padding:18px 18px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:16px 18px;border-top:1px solid var(--line);color:var(--ink-2);vertical-align:top;line-height:1.45}
+.tbl tbody tr:first-child td{border-top:none}
+.tbl td.id{font-family:var(--disp);color:var(--blue-t);font-weight:500;white-space:nowrap}
+.tbl td.what{color:var(--ink);font-weight:500}
+
+/* Hallazgo en detalle */
+.fnd{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:clamp(22px,2.8vw,36px)}
+.fnd-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.fnd-h .fid{font-family:var(--disp);font-size:14.5px;color:var(--blue-t);font-weight:500}
+.fnd-h h4{flex-basis:100%;font-size:clamp(22px,2.2vw,28px);margin-top:6px}
+.fnd-b{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,3.4vw,52px);margin-top:26px}
+.fig{margin:0}
+.fig img{width:100%;height:auto;border-radius:16px;border:1px solid var(--line)}
+.figcap{font-size:13px;color:var(--gray);margin-top:10px}
+.shot{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;font-family:var(--mono);font-size:12.5px}
+.shot-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:var(--bg-2);border-bottom:1px solid var(--line)}
+.shot-bar i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.shot-bar span{margin-left:8px;font-family:'Inter',sans-serif;font-size:12px;color:var(--gray);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.shot-row{display:grid;grid-template-columns:minmax(0,1fr) 52px 62px;gap:10px;padding:8px 14px;border-top:1px solid var(--line);color:var(--ink-2)}
+.shot-row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shot-row.h{border-top:none;color:var(--gray);font-family:'Inter',sans-serif;font-size:12px}
+.shot-row.hit{background:var(--red-50);color:var(--red)}
+
+/* Inventario */
+.idgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.idcard{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:clamp(22px,2.4vw,30px)}
+.idcard .host{font-family:var(--disp);font-size:22px;font-weight:500;letter-spacing:-.03em;overflow-wrap:anywhere}
+.idcard dl{display:grid;grid-template-columns:120px minmax(0,1fr);margin-top:16px}
+.idcard dt,.idcard dd{padding:11px 0;border-top:1px solid var(--line);font-size:14.5px}
+.idcard dt{color:var(--gray)}
+.idcard dd{color:var(--ink)}
+
+/* Arquitectura: origen, centro y destinos */
+.arch{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr) 44px minmax(0,1fr);align-items:center}
+.acol{display:grid;gap:10px}
+.acol .ah{font-size:13px;color:var(--gray);margin-bottom:2px}
+.anode{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.anode b{display:block;font-family:var(--disp);font-size:16.5px;font-weight:500;letter-spacing:-.02em;line-height:1.25;overflow-wrap:anywhere}
+.anode span{display:block;font-size:13.5px;color:var(--ink-2);margin-top:3px}
+.acol.hub .anode{background:var(--blue-50);border-color:var(--blue-100)}
+.arch .acol .anode.bad{border-color:#F2B8B1;background:var(--red-50)}
+.arch .acol .anode.bad span{color:var(--red)}
+.arw{height:1px;background:var(--gray);position:relative;margin:0 8px;opacity:.6}
+.arw::after{content:"";position:absolute;right:-1px;top:-4px;border-left:8px solid var(--gray);border-top:4.5px solid transparent;border-bottom:4.5px solid transparent}
+.blue .acol .ah{color:rgba(255,255,255,.8)}
+.blue .anode{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22)}
+.blue .anode span{color:rgba(255,255,255,.85)}
+.blue .acol.hub .anode{background:#fff;border-color:#fff;color:var(--ink)}
+.blue .acol.hub .anode span{color:var(--ink-2)}
+.blue .arch .acol .anode.bad{background:#FFE4E0;border-color:#FFB4AA;color:var(--ink)}
+.blue .arch .acol .anode.bad span{color:var(--red)}
+.blue .arw{background:#fff}.blue .arw::after{border-left-color:#fff}
+
+/* Proceso actual */
+.proc{border-top:1px solid var(--line)}
+.pstep{display:grid;grid-template-columns:72px minmax(0,1fr) 130px;gap:20px;align-items:start;padding:26px 0;border-bottom:1px solid var(--line)}
+.pstep .n{font-family:var(--disp);font-size:34px;font-weight:400;letter-spacing:-.05em;color:var(--gray);line-height:1}
+.pstep h4{font-size:22px}
+.pstep .chips{margin-top:12px}
+.pain{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14.5px;line-height:1.45;color:var(--red)}
+.pain svg{width:17px;height:17px;flex:none;margin-top:1px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tm{text-align:right;font-family:var(--disp);font-size:26px;font-weight:400;letter-spacing:-.04em;line-height:1}
+.tm span{display:block;font-family:'Inter',sans-serif;font-size:12.5px;letter-spacing:0;color:var(--gray);margin-bottom:6px}
+.quote{margin-top:56px;padding-left:clamp(20px,3vw,40px);border-left:3px solid var(--blue)}
+.quote blockquote{font-family:var(--disp);font-size:clamp(24px,2.6vw,36px);font-weight:400;letter-spacing:-.03em;line-height:1.2;color:var(--ink);max-width:28ch}
+.quote .who{font-size:14px;color:var(--ink-2);margin-top:14px}
+
+/* Guía paso a paso */
+.gsteps{display:grid;gap:14px}
+.gstep{display:grid;grid-template-columns:72px minmax(0,1fr);gap:20px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:clamp(22px,2.6vw,32px)}
+.gstep .n{font-family:var(--disp);font-size:34px;font-weight:400;letter-spacing:-.05em;color:var(--blue);line-height:1}
+.gstep > div{min-width:0}
+.gstep h4{font-size:22px}
+.gstep p{font-size:15.5px;color:var(--ink-2);margin-top:8px;font-weight:300}
+.callout{display:flex;gap:12px;align-items:flex-start;margin-top:16px;border-radius:14px;padding:14px 16px;font-size:14.5px;line-height:1.5;color:var(--ink)}
+.callout svg{width:18px;height:18px;flex:none;margin-top:2px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.callout.tip{background:var(--blue-50);border:1px solid var(--blue-100)}.callout.tip svg{color:var(--blue-t)}
+.callout.warn{background:var(--amber-50);border:1px solid var(--amber-100)}.callout.warn svg{color:var(--amber)}
+.code{margin-top:16px;border-radius:14px;overflow:hidden;background:var(--ink);color:#E8ECF6}
+.code-h{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 10px 9px 16px;font-size:12.5px;color:rgba(255,255,255,.72);border-bottom:1px solid rgba(255,255,255,.1)}
+.code-h button{font-family:inherit;font-size:12.5px;font-weight:500;color:#fff;background:rgba(255,255,255,.12);border:none;border-radius:999px;padding:5px 12px;cursor:pointer}
+.code pre{margin:0;padding:16px;overflow-x:auto;font-family:var(--mono);font-size:13.5px;line-height:1.6}
+.code pre code{background:none;border:none;padding:0;color:inherit;font-size:inherit}
+
+/* Glosario */
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,4vw,56px)}
+.gloss > div{border-top:1px solid var(--line);padding:18px 0}
+.gloss dt{font-family:var(--disp);font-size:19px;font-weight:500;letter-spacing:-.02em}
+.gloss dd{font-size:15px;color:var(--ink-2);margin-top:6px;font-weight:300}
+
+/* Preguntas abiertas y accesos */
+.openq{list-style:none;border-top:1px solid var(--line)}
+.openq li{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);font-size:16.5px}
+.openq .own{flex:none}
+.access{border-top:1px solid var(--line);margin-top:28px}
+.access .row{display:grid;grid-template-columns:200px minmax(0,1fr) 190px;gap:20px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line)}
+.access .k{font-family:var(--disp);font-size:19px;font-weight:500;letter-spacing:-.02em}
+.access .v{font-size:15px;color:var(--ink-2)}
+.access .w{justify-self:end}
+
+/* Pasos */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.steps.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.step{border-top:1px solid var(--line);padding-top:24px}
+.step .n{font-family:var(--disp);font-size:clamp(44px,4.4vw,64px);font-weight:400;letter-spacing:-.05em;color:var(--gray);line-height:1}
+.step.now .n{color:var(--blue)}
+.step h4{font-size:21px;margin-top:18px}
+.step p{font-size:15px;color:var(--ink-2);margin-top:6px;font-weight:300}
+.step .own{margin-top:14px}
+
+/* Ficha del documento */
+.close{padding:clamp(100px,14vh,160px) 0 clamp(60px,8vh,90px);margin-bottom:12px}
+.close h2{max-width:18ch}
+.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:64px}
+.person{border-top:1px solid rgba(255,255,255,.25);padding-top:18px}
+.person span{font-size:13.5px;color:rgba(255,255,255,.85)}
+.person b{display:block;font-family:var(--disp);font-size:22px;font-weight:500;letter-spacing:-.02em;margin-top:6px}
+.person a,.person p{display:block;font-size:14px;color:rgba(255,255,255,.85);margin-top:4px;overflow-wrap:anywhere}
+.hist{width:100%;border-collapse:collapse;margin-top:56px;font-size:14.5px}
+.hist th{text-align:left;font-weight:500;font-size:13px;color:rgba(255,255,255,.78);padding:0 20px 12px 0;border-bottom:1px solid rgba(255,255,255,.28)}
+.hist td{padding:14px 20px 14px 0;border-bottom:1px solid rgba(255,255,255,.16);color:rgba(255,255,255,.92);vertical-align:top}
+.hist td:first-child,.hist td:nth-child(2){white-space:nowrap}
+.hist td:first-child{font-family:var(--disp);font-weight:500;color:#fff}
+.close .acts{margin-top:52px;display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+.tl{font-size:14.5px;border-bottom:1px solid currentColor;padding-bottom:2px;opacity:.85}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:28px;padding-bottom:36px;font-size:13px;color:var(--ink-2)}
+.foot img{height:28px;width:auto}
+
+/* Responsive, solo pantalla */
+@media screen and (max-width:1100px){
+  .quad{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:30px}
+}
+@media screen and (max-width:900px){
+  .inc,.inc.two,.cols2,.idgrid,.gloss,.sevkey,.fnd-b{grid-template-columns:minmax(0,1fr)}
+  .sevkey{gap:0}.sevkey > div{padding:12px 0}
+  .steps,.steps.three{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px}
+  .people{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .globe{--gs:110vw;right:-50vw;top:28%;opacity:.6}
+  .arch{grid-template-columns:minmax(0,1fr);row-gap:14px}
+  .arw{width:1px;height:26px;margin:0 auto}
+  .arw::after{right:auto;top:auto;left:-4px;bottom:-1px;border-left:4.5px solid transparent;border-right:4.5px solid transparent;border-top:8px solid var(--gray);border-bottom:none}
+  .blue .arw::after{border-top-color:#fff;border-left-color:transparent}
+  .pstep{grid-template-columns:52px minmax(0,1fr);row-gap:12px}
+  .pstep .tm{grid-column:2;text-align:left;font-size:20px}
+  .pstep .tm span{display:inline;margin:0 8px 0 0}
+  .gstep{grid-template-columns:minmax(0,1fr);row-gap:8px}
+  .access .row{grid-template-columns:minmax(0,1fr);row-gap:6px}
+  .access .w{justify-self:start}
+  .openq li{flex-direction:column;gap:8px}
+}
+@media screen and (max-width:640px){
+  .blue{margin:0 8px;border-radius:24px}
+  .top .long{display:none}
+  .brand{gap:10px}.brand .cl{font-size:15px}
+  .hero{margin-top:8px;padding-top:88px}
+  .hstats{grid-template-columns:minmax(0,1fr);gap:12px}
+  .hstats b{font-size:30px}
+  .hstats span{margin-top:4px}
+  .quad,.steps,.steps.three,.people{grid-template-columns:minmax(0,1fr)}
+  .tbl{min-width:680px}
+  .hist{display:block;overflow-x:auto}
+  .idcard dl{grid-template-columns:96px minmax(0,1fr)}
+}
+
+/* PDF: el mismo diseño, sin animaciones, con todo abierto */
+@media print{
+  @page{size:A4;margin:0}
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  .top{display:none!important}
+  [data-r]{opacity:1!important;transform:none!important}
+  .g3{animation:none}
+  .wrap{padding:0 40px}
+  .blue{margin:10px;border-radius:22px}
+  .hero{min-height:0;padding:80px 0 40px;break-inside:avoid}
+  .hero h1{font-size:46px}
+  .globe{--gs:420px;right:-80px;top:44%;opacity:.5}
+  .hstats b{font-size:30px}
+  .sec{padding:40px 0;break-before:page}
+  .hero + .sec{break-before:auto}
+  .close{padding:40px 0 34px;break-before:page}
+  h2{font-size:30px;max-width:26ch}
+  .head{margin-bottom:22px;break-inside:avoid;break-after:avoid}
+  .lab{break-after:avoid}
+  .lead{font-size:14.5px;margin-top:10px}
+  .sub{margin:30px 0 14px;break-after:avoid}.sub h3{font-size:22px}
+  .quad{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.quad b{font-size:17px}.quad span{font-size:12px}
+  .inc{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.inc.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .inc > div{padding:16px}.inc h4{font-size:16px}.inc p,.bl p{font-size:12px}
+  .cols2,.idgrid,.gloss{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cols2 li{font-size:12px;padding:6px 0}
+  .tools{margin-top:18px;padding-top:12px}
+  .sevkey{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:14px}.sevkey > div{font-size:12px}
+  .tw{overflow:visible;border-radius:16px}.tbl{min-width:0;font-size:11.5px}.tbl th,.tbl td{padding:8px 10px}
+  .fnd{padding:20px}.fnd-b{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px}.fnd-h h4{font-size:19px}
+  .arch{grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr) 30px minmax(0,1fr)}.anode{padding:10px 12px}.anode b{font-size:13.5px}.anode span{font-size:11.5px}
+  .arw{width:auto;height:1px;margin:0 6px}
+  .arw::after{left:auto;bottom:auto;right:-1px;top:-4px;border-left:8px solid var(--gray);border-top:4.5px solid transparent;border-bottom:4.5px solid transparent;border-right:none}
+  .blue .arw::after{border-left-color:#fff}
+  .pstep{grid-template-columns:52px minmax(0,1fr) 100px;padding:14px 0}.pstep h4{font-size:16px}.pstep .tm{grid-column:auto;text-align:right;font-size:18px}.pstep .tm span{display:block;margin:0 0 4px}
+  .pain{font-size:12px}
+  .quote{margin-top:24px}.quote blockquote{font-size:22px}
+  .gstep{grid-template-columns:52px minmax(0,1fr);padding:16px}.gstep h4{font-size:16px}.gstep p{font-size:12.5px}
+  .code pre{white-space:pre-wrap;font-size:11.5px}.code-h button{display:none}
+  .gloss dt{font-size:15px}.gloss dd{font-size:12px}
+  .openq li{flex-direction:row;font-size:13px;padding:10px 0}
+  .access .row{grid-template-columns:150px minmax(0,1fr) 150px;padding:12px 0}.access .k{font-size:15px}.access .v{font-size:12px}.access .w{justify-self:end}
+  .steps,.steps.three{grid-template-columns:repeat(3,minmax(0,1fr))}.step .n{font-size:36px}.step h4{font-size:16px;margin-top:10px}.step p{font-size:12px}
+  .people{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:28px}.person b{font-size:17px}.person a,.person p{font-size:12px}
+  .hist{margin-top:28px;font-size:12px}
+  .close .acts{display:none}
+  .inc > div,.quad > div,.cols2 > div,.ref,.fnd,.idcard,.anode,.pstep,.gstep,.callout,.code,.gloss > div,.openq li,.access .row,.step,.person,.tbl tr,.hist tr,.quote,.sevkey{break-inside:avoid}
+}
+
+/* ---------- Bloques que suma el sistema de ABN ---------- */
+
+/* Logos de la barra y del pie */
+.brand img{height:30px}
+.brand img.hk{height:34px}
+.foot img{height:30px}
+.foot img.hk{height:34px}
+
+/* Calendario anual: lo arma armar.py desde un JSON (ver bloques.md) */
+.calkey{display:flex;flex-wrap:wrap;gap:10px 24px;margin-bottom:14px;font-size:14px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 18px}
+.calkey span{display:inline-flex;align-items:center;gap:9px}
+.calkey i{width:18px;height:18px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;flex:none;font-style:normal}
+.calkey i.r1{background:var(--cal-1)}.calkey i.r2{background:var(--cal-2)}.calkey i.r3{background:var(--cal-3)}
+.calkey i.h{background:var(--blue);border-radius:50%}
+.calkey i.f{width:auto;font-size:12.5px;font-weight:600;color:var(--red)}
+.calkey i.v{width:6px;height:6px;border-radius:50%;background:var(--blue);margin:0 6px}
+.cal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.mon{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:18px 16px 14px}
+.blue .mon,.blue .calkey{border-color:#fff}
+.mon h4{font-size:20px;letter-spacing:-.025em}
+.cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;margin-top:12px;font-size:12.5px;text-align:center}
+.cg .wd{font-size:11px;color:var(--gray);padding-bottom:4px}
+.cg .d{position:relative;height:30px;display:flex;align-items:center;justify-content:center;border-radius:8px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.cg .we{color:var(--gray)}
+.cg .r1{background:var(--cal-1)}
+.cg .r2{background:var(--cal-2)}
+.cg .r3{background:var(--cal-3)}
+.cg .fer{color:var(--red);font-weight:600}
+.cg .hit{background:var(--blue);color:#fff;font-weight:600;border-radius:50%}
+.cg .av::after{content:"";position:absolute;bottom:3px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--blue)}
+.cg .hit.av::after{background:#fff}
+.ev{list-style:none;margin-top:12px;border-top:1px solid var(--line);padding-top:6px}
+.ev li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:6px;font-size:12.5px;line-height:1.35;padding:4px 0;color:var(--ink-2)}
+.ev b{font-family:var(--disp);font-weight:500;color:var(--blue-t)}
+.ev li.h span{color:var(--ink);font-weight:500}
+.ev li.f b{color:var(--red)}
+.calsrc{font-size:13px;color:var(--ink-2);margin-top:22px;max-width:900px}
+.blue .calsrc{color:rgba(255,255,255,.85)}
+
+/* Mensajes de ejemplo: Slack, mail o WhatsApp, siempre rotulados como ilustrativos */
+.slks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.slk{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,2.4vw,26px)}
+.slk .when{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-family:var(--disp);font-size:14.5px;color:var(--blue-t)}
+.slk .msg{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.slk .ava{width:40px;height:40px;border-radius:10px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-weight:500;font-size:18px}
+.slk .who{font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.3}
+.slk .who span{font-size:10.5px;font-weight:600;color:var(--ink-2);background:var(--bg-2);border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:1px}
+.slk .who em{font-style:normal;font-weight:400;font-size:12.5px;color:var(--gray);margin-left:6px}
+.slk .txt{font-size:14.5px;color:var(--ink);margin-top:4px;line-height:1.5}
+.slk .txt p+p,.slk .txt p+ul,.slk .txt ul+p{margin-top:6px}
+.slk .txt ul{list-style:none}
+.slk .txt li{padding-left:14px;position:relative}
+.slk .txt li::before{content:"•";position:absolute;left:2px}
+.slk .btn{display:inline-block;margin-top:12px;font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:8px;padding:6px 12px;color:var(--ink)}
+.slk .btn.pri{background:var(--green);border-color:var(--green);color:#fff}
+
+/* Preguntas frecuentes, desplegables. Al imprimir se abren todas. */
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0;font-family:var(--disp);font-size:clamp(18px,1.6vw,21px);font-weight:500;letter-spacing:-.02em;line-height:1.25}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;font-family:'Inter',sans-serif;font-weight:300;font-size:28px;line-height:1;color:var(--blue-t);transition:transform .3s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details > div{padding:0 0 22px;max-width:760px;font-size:15.5px;color:var(--ink-2);font-weight:300}
+.faq details > div p+p{margin-top:8px}
+
+@media screen and (max-width:1100px){.cal{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media screen and (max-width:900px){.cal{grid-template-columns:repeat(2,minmax(0,1fr))}.slks{grid-template-columns:minmax(0,1fr)}}
+@media screen and (max-width:640px){.cal{grid-template-columns:minmax(0,1fr)}.cg .d{height:36px}.calkey{gap:10px 18px}.brand img{height:26px}.brand img.hk{height:30px}}
+@media print{
+  .hero{padding:56px 0 28px}.hero h1{font-size:40px;margin-top:12px}.hstats{margin-top:16px;padding-top:12px}.docmeta{margin-top:12px}
+  .hero + .sec{padding-top:30px}.hero + .sec .head{margin-bottom:16px}.hero + .sec .ref{margin-top:14px}
+  .steps:not(.three){grid-template-columns:repeat(4,minmax(0,1fr))}
+  .cal{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .mon{padding:10px 10px 8px;border-radius:14px}.mon h4{font-size:14px}
+  .cg{font-size:9.5px;margin-top:6px}.cg .wd{font-size:8.5px}.cg .d{height:17px;border-radius:4px}
+  .cg .av::after{bottom:1px;width:3px;height:3px;margin-left:-1.5px}
+  .ev{margin-top:6px;padding-top:3px}.ev li{font-size:9px;padding:1px 0;grid-template-columns:16px minmax(0,1fr)}
+  .calkey{font-size:11px;margin-bottom:12px}.calsrc{font-size:10.5px;margin-top:10px}
+  .sec:has(.cal) .head{margin-bottom:14px}
+  .slks{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .slk{padding:14px}.slk .txt{font-size:11.5px}.slk .when{font-size:12px}.slk .btn{font-size:10.5px}
+  .faq summary{font-size:14px;padding:10px 0}.faq summary::after{display:none}.faq details > div{font-size:12px;padding-bottom:10px}
+  .mon,.slk,.faq details{break-inside:avoid}
+}
+
+/* Marca: ABN Group */
+
+</style>
+</head>
+<body>
+
+<nav class="top" id="top" aria-label="Secciones">
+  <div class="wrap">
+    <a class="brand" href="#inicio">
+      <img class="on-blue" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjEwNi44IDMyMS44IDc4Ni4zIDM1Ni4zIj4KPGRlZnM+CjxzdHlsZT4KLmNscy0xIHsKZmlsbDogI2Y5ZjdmMjsKfQo8L3N0eWxlPgo8L2RlZnM+CjxnPgo8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0zNDUuMzUsNjcwLjM0Yy01LjAxLjA3LTkuMTUtLjctMTIuNDUtMi4zMS0zLjI4LTEuNjEtNS44Ni00LjA2LTcuNzItNy4zNS0xLjg2LTMuMjktMy4xOS03LjQ4LTMuOTctMTIuNTUtLjc5LTUuMDgtMS4xOS0xMS4wOS0xLjE5LTE4LjAzcy40Mi0xMi40OCwxLjIzLTE3LjQ5Yy44My01LjAxLDIuMjQtOS4xOCw0LjI1LTEyLjUxLDEuOTktMy4zMiw0LjczLTUuODEsOC4yMS03LjQ2LDMuNDYtMS42NCw3LjgxLTIuNDcsMTMuMDMtMi40NywyLjc5LDAsNS42OS4xMSw4LjcuMzMsMywuMjIsNS45NC41NCw4Ljc5Ljk3LDIuODYuNDMsNS41Mi45Myw3Ljk0LDEuNXY2LjQ0Yy0xLjQzLS4yMi0zLjQyLS40NS02LjAxLS43LTIuNTctLjI1LTUuNDUtLjQ1LTguNjQtLjU5LTMuMTgtLjE0LTYuMzUtLjIxLTkuNDktLjIxLTUuMTUsMC05LjE0LDEuMDUtMTEuOTcsMy4xNi0yLjgyLDIuMTEtNC43OSw1LjU1LTUuOSwxMC4zMS0xLjExLDQuNzYtMS42NSwxMS4wMy0xLjY1LDE4Ljg0LDAsNi4yOS4zLDExLjUyLjkxLDE1LjY3LjYxLDQuMTUsMS42Myw3LjQ0LDMuMDYsOS44NywxLjQyLDIuNDMsMy4zOCw0LjE3LDUuODUsNS4yMSwyLjQ3LDEuMDQsNS41OSwxLjU2LDkuMzksMS41NiwzLjM3LDAsNi44NC0uNDMsMTAuNDEtMS4yOSwzLjU4LS44Niw2LjYxLTEuNzksOS4xMy0yLjc5di0yMy4yOWgtMTkuMTF2LTYuMzNjMS4zNi0uMjIsMy0uMzksNC45NC0uNTQsMS45My0uMTUsMy45OC0uMjcsNi4xNy0uMzgsMi4xOC0uMSw0LjM4LS4xNiw2LjYtLjE2LDEuODUsMCwzLjYxLjAyLDUuMjUuMDUsMS42NS4wMywzLjA3LjE2LDQuMy4zN3Y0MS42NGgtNi4yM2wtMS4yOC01LjU4Yy0yLjU3LDEuMjktNS44NSwyLjYxLTkuODIsMy45Ny0zLjk3LDEuMzYtOC4yMSwyLjA3LTEyLjczLDIuMTRaIi8+CjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTM5OC4xNiw2NjkuODF2LTc4Ljk5aDMxLjEzYzIuNTcsMCw1LjA4LjMsNy41MS45MSwyLjQyLjYxLDQuNjIsMS43NCw2LjU5LDMuMzgsMS45NywxLjY1LDMuNTMsMy45OSw0LjY3LDcuMDMsMS4xNSwzLjA0LDEuNzIsNy4wMywxLjcyLDExLjk3LDAsNC4yOS0uNDcsNy44MS0xLjQsMTAuNTctLjkzLDIuNzYtMi4xNCw0Ljk0LTMuNjUsNi41NS0xLjUsMS42MS0zLjEzLDIuNzktNC44OSwzLjU0LTEuNzUuNzUtMy40NSwxLjI3LTUuMDksMS41NWwxNi4yLDMzLjQ5aC04LjY5bC0xNS4zNS0zMi4zYy0xLjE1LDAtMi41Ny0uMDMtNC4zLS4xLTEuNzEtLjA4LTMuNTQtLjExLTUuNDctLjExcy0zLjgxLS4wMy01LjY0LS4xYy0xLjgyLS4wNy0zLjQxLS4xMS00Ljc3LS4xMXYzMi43NGgtOC41OFpNNDA2Ljc0LDYzMC41M2gyMS4yNWMxLjg2LDAsMy41OC0uMjIsNS4xNS0uNjUsMS41Ny0uNDMsMi45Ny0xLjIzLDQuMTktMi40MSwxLjIxLTEuMTgsMi4xOC0yLjg1LDIuOS01LC43MS0yLjE0LDEuMDctNC45MywxLjA3LTguMzdzLS4zNi01Ljk2LTEuMDctNy45OWMtLjcyLTIuMDQtMS43LTMuNjItMi45Ni00LjcyLTEuMjUtMS4xMS0yLjY3LTEuODYtNC4yNC0yLjI1LTEuNTctLjQtMy4yNi0uNTktNS4wNC0uNTloLTIxLjI1djMxLjk4WiIvPgo8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik00OTguMDcsNjcwLjQ1Yy01LjA4LDAtOS41My0uNDgtMTMuMzYtMS40NS0zLjgzLS45Ny03LjAxLTIuODEtOS41NS01LjUzLTIuNTQtMi43Mi00LjQ0LTYuNzMtNS42OS0xMi4wMi0xLjI1LTUuMjktMS44Ny0xMi4yMy0xLjg3LTIwLjgycy42NC0xNS41NCwxLjkzLTIwLjg3YzEuMjgtNS4zMywzLjIxLTkuNCw1LjgtMTIuMjMsMi41Ny0yLjgyLDUuNzUtNC43Niw5LjU1LTUuNzksMy43OC0xLjA0LDguMTktMS41NiwxMy4xOS0xLjU2czkuNjQuNTIsMTMuNDcsMS41NmMzLjgzLDEuMDQsNy4wMSwyLjk3LDkuNTUsNS43OSwyLjU0LDIuODMsNC40MSw2LjkxLDUuNjQsMTIuMjMsMS4yMSw1LjMzLDEuODMsMTIuMjksMS44MywyMC44N3MtLjYzLDE1LjUzLTEuODksMjAuODJjLTEuMjUsNS4zLTMuMTQsOS4zLTUuNjgsMTIuMDItMi41NCwyLjcyLTUuNzEsNC41Ni05LjUsNS41My0zLjc4Ljk3LTguMjYsMS40NS0xMy40MiwxLjQ1Wk00OTguMDcsNjYyLjgzYzQuMDEsMCw3LjQxLS4zOSwxMC4yLTEuMTgsMi43OC0uNzksNS4wNS0yLjMxLDYuODEtNC41NiwxLjc2LTIuMjUsMy4wMy01LjQ5LDMuODEtOS43MS43OS00LjIyLDEuMTktOS44MSwxLjE5LTE2Ljc1cy0uNDItMTMuMDItMS4yMy0xNy4zOWMtLjgzLTQuMzYtMi4xMi03LjY1LTMuODctOS44Ny0xLjc2LTIuMjItNC4wMS0zLjY5LTYuNzctNC40LTIuNzUtLjcyLTYuMTQtMS4wNy0xMC4xNC0xLjA3LTMuNzEsMC02Ljk1LjM2LTkuNzEsMS4wNy0yLjc1LjcyLTUuMDQsMi4xOC02Ljg3LDQuNC0xLjgyLDIuMjItMy4xOCw1LjUxLTQuMDgsOS44Ny0uOSw0LjM3LTEuMzQsMTAuMTYtMS4zNCwxNy4zOXMuMzcsMTIuNTIsMS4xMywxNi43NWMuNzUsNC4yMiwxLjk4LDcuNDYsMy43LDkuNzEsMS43MSwyLjI1LDMuOTgsMy43Nyw2LjgxLDQuNTYsMi44My43OSw2LjI4LDEuMTgsMTAuMzUsMS4xOFoiLz4KPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNNTc3LjI4LDY3MC40NWMtNC40NCwwLTguNDQtLjQtMTIuMDItMS4xOC0zLjU5LS43OS02LjY0LTIuMTMtOS4xOC00LjAyLTIuNTUtMS45LTQuNS00LjQ3LTUuODYtNy43My0xLjM1LTMuMjUtMi4wNC03LjMyLTIuMDQtMTIuMTh2LTU0LjUyaDguNTl2NTQuNTJjMCw0LjUxLjgsOC4wMSwyLjQxLDEwLjUyLDEuNjEsMi41LDMuOTUsNC4yNyw3LjAzLDUuMzEsMy4wNywxLjA0LDYuNzUsMS41NSwxMS4wNSwxLjU1czcuOTgtLjUyLDExLjA1LTEuNTVjMy4wNy0xLjA0LDUuNDItMi44MSw3LjAzLTUuMzEsMS42MS0yLjUsMi40MS02LjAxLDIuNDEtMTAuNTJ2LTU0LjUyaDguNTh2NTQuNTJjMCw0Ljg2LS42OCw4LjkzLTIuMDQsMTIuMTgtMS4zNiwzLjI1LTMuMzEsNS44My01Ljg1LDcuNzMtMi41NCwxLjg5LTUuNiwzLjI0LTkuMTgsNC4wMi0zLjU4Ljc5LTcuNTgsMS4xOC0xMi4wMiwxLjE4WiIvPgo8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik02MjcuOTMsNjY5Ljgxdi03OC45OWgzMS40NWMyLjI4LDAsNC42Mi4zLDcuMDIuOTEsMi40LjYxLDQuNjMsMS43OSw2LjcxLDMuNTQsMi4wNywxLjc1LDMuNzQsNC4yOSw1LDcuNjIsMS4yNSwzLjMyLDEuODcsNy43MSwxLjg3LDEzLjE1cy0uNjYsMTAuMDctMS45OCwxMy40N2MtMS4zMywzLjQtMy4wNSw2LjAxLTUuMTYsNy44My0yLjExLDEuODMtNC4zOCwzLjA2LTYuODEsMy43LTIuNDMuNjUtNC44Ljk3LTcuMDguOTctMS4wNywwLTIuNjYtLjAzLTQuNzMtLjEtMi4wNy0uMDctNC4yNy0uMTYtNi41OS0uMjctMi4zMy0uMTEtNC41LS4yMy02LjUtLjM4LTItLjE0LTMuNTQtLjI1LTQuNjEtLjMydjI4Ljg3aC04LjU5Wk02MzYuNTIsNjM0LjM5aDIxLjM2YzIuNSwwLDQuNzktLjU0LDYuODYtMS42MSwyLjA4LTEuMDcsMy43LTIuOTMsNC44OS01LjU4LDEuMTgtMi42NCwxLjc3LTYuMzMsMS43Ny0xMS4wNXMtLjU5LTguMjUtMS43Ny0xMC43OGMtMS4xOS0yLjU0LTIuNzQtNC4zMS00LjY3LTUuMzItMS45My0xLTQuMDQtMS41LTYuMzQtMS41aC0yMi4xdjM1Ljg0WiIvPgo8L2c+CjxnPgo8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0yNzQuNzYsMzQ0LjM4Yy0xLjk5LTQuNjQtOC40MS0xNC43Mi0yMC4xMy0xNC43MmgtMzIuNjZjLTEzLjQ3LDAtMTkuODIsMTAuODItMjEuNDgsMTQuOGwtODEuNTUsMTk5LjM1LTQuNCwxMC45Niw0Ni4wNy4zMWM2Ljk2LDAsMTEuNi0zLjMyLDEzLjU5LTkuMjhsMTUuNTgtNDQuMDloOTEuNjRsMTUuNTgsNDQuNDJjMi4zMiw2Ljk2LDYuNjMsOC45NSwxMy45Miw4Ljk1aDM3LjA5YzcuOTYsMCwxMS42LTIuOTgsOC4yOS0xMS4yN2wtODEuNTUtMTk5LjQzWk0xOTYuMjgsNDY5Ljg2bDM4LjczLTk3LjgyLDM4LjIsOTcuODJoLTc2LjkzWiIvPgo8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik02MDEuODYsNDQyLjUzYzEuMzctMS42LDIuNjctMy4yNCwzLjkxLTQuOTQsMjEuMzMtMjkuMzcsMTIuNDMtNzAuMTItMTYuMTUtOTEuMTMtMTMuNzgtMTAuMTMtMjkuODYtMTYuNjEtNDcuNTgtMTYuNjRsLTEzMy44My0uMjdjLTExLjg2Ljc3LTIxLjIzLDkuMjktMjEuMjMsMjEuNTFsLjAzLDIwMy42NywxODAuNTktLjNjMjEuMjYtLjA0LDM5LjQ1LTEyLjU0LDUwLjgzLTI5LjE5LDE1LjU2LTI1Ljk4LDkuMjEtNjUuMTctMTYuNTctODIuNzJaTTUzOS4wMiwzNzUuMDNjMTYuMzguNzUsMzEuMzMsMTAuOTYsMzAuNzQsMjcuNDUtLjU4LDE2LjExLTE1LjUzLDI0LjcxLTMyLjA5LDI0LjcxbC0xMDIuNjktLjA0LS4wOS01Mi4xM2gxMDQuMTNaTTU3Ny41OSw0OTdjLTEuNjgsNS4xNS03LjcyLDExLjc4LTE1Ljc0LDExLjhsLTEyNi44OC4xOS0uMDktNDMuMTMsMTA0LjQyLS42M2MzLjA4LS4wMiw4LjI1LS4wOCwxMS4zMy0uMDUsMTEuNC4xLDEzLjUzLjE1LDE5Ljg5LDQuNjUuMjQuMTcuNDcuMzQuNy41MSw2LjE0LDQuNyw4LjkzLDE4Ljg5LDYuMzksMjYuNjZaIi8+CjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTg3OC4yOCwzMjkuNjRsLTMyLjIxLS4wNGMtMy45NiwwLTcuMTcsMy4yLTcuMTcsNy4xNmwtLjAyLDE0Mi42OGMuMTYsMy4yNy4xOCw1Ljc4LjAzLDguNTFsLTU5Ljk2LTY4Ljg5LTY0Ljk0LTc0LjEyYy01Ljc0LTYuNTUtMTEuODgtMTEuOTUtMjAuNDYtMTQuMjItOS40OC0yLjUtMTkuMy0uNjEtMjYuOTcsNS40OS02Ljg1LDUuNDUtMTEuMDgsMTMuNzUtMTEuMSwyMy42N2wtLjAzLDE5NC43NywzMi4yMi4wMmM4LjA5LDAsMTQuNjUtNi41NiwxNC42NS0xNC42NWwtLjA1LTEyNy4zMi0uNDktMTQuNzQsNjAuNzgsNjkuMjIsNjUuMjIsNzQuODNjMTIuNjksMTQuNTYsMzMuNiwxNy44NCw0OC41LDQuMSw2LjE5LTUuNzEsOC4zNC0xMy4zNSw5LjE4LTIxLjcydi0xODcuNTljLS4wMS0zLjk1LTMuMjEtNy4xNi03LjE3LTcuMTZaIi8+CjwvZz4KPC9zdmc+Cg==" alt="ABN Group" /><img class="on-light" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjEwNi44IDMyMS44IDc4Ni4zIDM1Ni4zIj4KPGRlZnM+CjxzdHlsZT4KLmNscy0xIHsKZmlsbDogIzIzMjMyMzsKfQo8L3N0eWxlPgo8L2RlZnM+CjxnPgo8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0zNDUuMzUsNjcwLjM0Yy01LjAxLjA3LTkuMTUtLjctMTIuNDUtMi4zMS0zLjI4LTEuNjEtNS44Ni00LjA2LTcuNzItNy4zNS0xLjg2LTMuMjktMy4xOS03LjQ4LTMuOTctMTIuNTUtLjc5LTUuMDgtMS4xOS0xMS4wOS0xLjE5LTE4LjAzcy40Mi0xMi40OCwxLjIzLTE3LjQ5Yy44My01LjAxLDIuMjQtOS4xOCw0LjI1LTEyLjUxLDEuOTktMy4zMiw0LjczLTUuODEsOC4yMS03LjQ2LDMuNDYtMS42NCw3LjgxLTIuNDcsMTMuMDMtMi40NywyLjc5LDAsNS42OS4xMSw4LjcuMzMsMywuMjIsNS45NC41NCw4Ljc5Ljk3LDIuODYuNDMsNS41Mi45Myw3Ljk0LDEuNXY2LjQ0Yy0xLjQzLS4yMi0zLjQyLS40NS02LjAxLS43LTIuNTctLjI1LTUuNDUtLjQ1LTguNjQtLjU5LTMuMTgtLjE0LTYuMzUtLjIxLTkuNDktLjIxLTUuMTUsMC05LjE0LDEuMDUtMTEuOTcsMy4xNi0yLjgyLDIuMTEtNC43OSw1LjU1LTUuOSwxMC4zMS0xLjExLDQuNzYtMS42NSwxMS4wMy0xLjY1LDE4Ljg0LDAsNi4yOS4zLDExLjUyLjkxLDE1LjY3LjYxLDQuMTUsMS42Myw3LjQ0LDMuMDYsOS44NywxLjQyLDIuNDMsMy4zOCw0LjE3LDUuODUsNS4yMSwyLjQ3LDEuMDQsNS41OSwxLjU2LDkuMzksMS41NiwzLjM3LDAsNi44NC0uNDMsMTAuNDEtMS4yOSwzLjU4LS44Niw2LjYxLTEuNzksOS4xMy0yLjc5di0yMy4yOWgtMTkuMTF2LTYuMzNjMS4zNi0uMjIsMy0uMzksNC45NC0uNTQsMS45My0uMTUsMy45OC0uMjcsNi4xNy0uMzgsMi4xOC0uMSw0LjM4LS4xNiw2LjYtLjE2LDEuODUsMCwzLjYxLjAyLDUuMjUuMDUsMS42NS4wMywzLjA3LjE2LDQuMy4zN3Y0MS42NGgtNi4yM2wtMS4yOC01LjU4Yy0yLjU3LDEuMjktNS44NSwyLjYxLTkuODIsMy45Ny0zLjk3LDEuMzYtOC4yMSwyLjA3LTEyLjczLDIuMTRaIi8+CjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTM5OC4xNiw2NjkuODF2LTc4Ljk5aDMxLjEzYzIuNTcsMCw1LjA4LjMsNy41MS45MSwyLjQyLjYxLDQuNjIsMS43NCw2LjU5LDMuMzgsMS45NywxLjY1LDMuNTMsMy45OSw0LjY3LDcuMDMsMS4xNSwzLjA0LDEuNzIsNy4wMywxLjcyLDExLjk3LDAsNC4yOS0uNDcsNy44MS0xLjQsMTAuNTctLjkzLDIuNzYtMi4xNCw0Ljk0LTMuNjUsNi41NS0xLjUsMS42MS0zLjEzLDIuNzktNC44OSwzLjU0LTEuNzUuNzUtMy40NSwxLjI3LTUuMDksMS41NWwxNi4yLDMzLjQ5aC04LjY5bC0xNS4zNS0zMi4zYy0xLjE1LDAtMi41Ny0uMDMtNC4zLS4xLTEuNzEtLjA4LTMuNTQtLjExLTUuNDctLjExcy0zLjgxLS4wMy01LjY0LS4xYy0xLjgyLS4wNy0zLjQxLS4xMS00Ljc3LS4xMXYzMi43NGgtOC41OFpNNDA2Ljc0LDYzMC41M2gyMS4yNWMxLjg2LDAsMy41OC0uMjIsNS4xNS0uNjUsMS41Ny0uNDMsMi45Ny0xLjIzLDQuMTktMi40MSwxLjIxLTEuMTgsMi4xOC0yLjg1LDIuOS01LC43MS0yLjE0LDEuMDctNC45MywxLjA3LTguMzdzLS4zNi01Ljk2LTEuMDctNy45OWMtLjcyLTIuMDQtMS43LTMuNjItMi45Ni00LjcyLTEuMjUtMS4xMS0yLjY3LTEuODYtNC4yNC0yLjI1LTEuNTctLjQtMy4yNi0uNTktNS4wNC0uNTloLTIxLjI1djMxLjk4WiIvPgo8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik00OTguMDcsNjcwLjQ1Yy01LjA4LDAtOS41My0uNDgtMTMuMzYtMS40NS0zLjgzLS45Ny03LjAxLTIuODEtOS41NS01LjUzLTIuNTQtMi43Mi00LjQ0LTYuNzMtNS42OS0xMi4wMi0xLjI1LTUuMjktMS44Ny0xMi4yMy0xLjg3LTIwLjgycy42NC0xNS41NCwxLjkzLTIwLjg3YzEuMjgtNS4zMywzLjIxLTkuNCw1LjgtMTIuMjMsMi41Ny0yLjgyLDUuNzUtNC43Niw5LjU1LTUuNzksMy43OC0xLjA0LDguMTktMS41NiwxMy4xOS0xLjU2czkuNjQuNTIsMTMuNDcsMS41NmMzLjgzLDEuMDQsNy4wMSwyLjk3LDkuNTUsNS43OSwyLjU0LDIuODMsNC40MSw2LjkxLDUuNjQsMTIuMjMsMS4yMSw1LjMzLDEuODMsMTIuMjksMS44MywyMC44N3MtLjYzLDE1LjUzLTEuODksMjAuODJjLTEuMjUsNS4zLTMuMTQsOS4zLTUuNjgsMTIuMDItMi41NCwyLjcyLTUuNzEsNC41Ni05LjUsNS41My0zLjc4Ljk3LTguMjYsMS40NS0xMy40MiwxLjQ1Wk00OTguMDcsNjYyLjgzYzQuMDEsMCw3LjQxLS4zOSwxMC4yLTEuMTgsMi43OC0uNzksNS4wNS0yLjMxLDYuODEtNC41NiwxLjc2LTIuMjUsMy4wMy01LjQ5LDMuODEtOS43MS43OS00LjIyLDEuMTktOS44MSwxLjE5LTE2Ljc1cy0uNDItMTMuMDItMS4yMy0xNy4zOWMtLjgzLTQuMzYtMi4xMi03LjY1LTMuODctOS44Ny0xLjc2LTIuMjItNC4wMS0zLjY5LTYuNzctNC40LTIuNzUtLjcyLTYuMTQtMS4wNy0xMC4xNC0xLjA3LTMuNzEsMC02Ljk1LjM2LTkuNzEsMS4wNy0yLjc1LjcyLTUuMDQsMi4xOC02Ljg3LDQuNC0xLjgyLDIuMjItMy4xOCw1LjUxLTQuMDgsOS44Ny0uOSw0LjM3LTEuMzQsMTAuMTYtMS4zNCwxNy4zOXMuMzcsMTIuNTIsMS4xMywxNi43NWMuNzUsNC4yMiwxLjk4LDcuNDYsMy43LDkuNzEsMS43MSwyLjI1LDMuOTgsMy43Nyw2LjgxLDQuNTYsMi44My43OSw2LjI4LDEuMTgsMTAuMzUsMS4xOFoiLz4KPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNNTc3LjI4LDY3MC40NWMtNC40NCwwLTguNDQtLjQtMTIuMDItMS4xOC0zLjU5LS43OS02LjY0LTIuMTMtOS4xOC00LjAyLTIuNTUtMS45LTQuNS00LjQ3LTUuODYtNy43My0xLjM1LTMuMjUtMi4wNC03LjMyLTIuMDQtMTIuMTh2LTU0LjUyaDguNTl2NTQuNTJjMCw0LjUxLjgsOC4wMSwyLjQxLDEwLjUyLDEuNjEsMi41LDMuOTUsNC4yNyw3LjAzLDUuMzEsMy4wNywxLjA0LDYuNzUsMS41NSwxMS4wNSwxLjU1czcuOTgtLjUyLDExLjA1LTEuNTVjMy4wNy0xLjA0LDUuNDItMi44MSw3LjAzLTUuMzEsMS42MS0yLjUsMi40MS02LjAxLDIuNDEtMTAuNTJ2LTU0LjUyaDguNTh2NTQuNTJjMCw0Ljg2LS42OCw4LjkzLTIuMDQsMTIuMTgtMS4zNiwzLjI1LTMuMzEsNS44My01Ljg1LDcuNzMtMi41NCwxLjg5LTUuNiwzLjI0LTkuMTgsNC4wMi0zLjU4Ljc5LTcuNTgsMS4xOC0xMi4wMiwxLjE4WiIvPgo8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik02MjcuOTMsNjY5Ljgxdi03OC45OWgzMS40NWMyLjI4LDAsNC42Mi4zLDcuMDIuOTEsMi40LjYxLDQuNjMsMS43OSw2LjcxLDMuNTQsMi4wNywxLjc1LDMuNzQsNC4yOSw1LDcuNjIsMS4yNSwzLjMyLDEuODcsNy43MSwxLjg3LDEzLjE1cy0uNjYsMTAuMDctMS45OCwxMy40N2MtMS4zMywzLjQtMy4wNSw2LjAxLTUuMTYsNy44My0yLjExLDEuODMtNC4zOCwzLjA2LTYuODEsMy43LTIuNDMuNjUtNC44Ljk3LTcuMDguOTctMS4wNywwLTIuNjYtLjAzLTQuNzMtLjEtMi4wNy0uMDctNC4yNy0uMTYtNi41OS0uMjctMi4zMy0uMTEtNC41LS4yMy02LjUtLjM4LTItLjE0LTMuNTQtLjI1LTQuNjEtLjMydjI4Ljg3aC04LjU5Wk02MzYuNTIsNjM0LjM5aDIxLjM2YzIuNSwwLDQuNzktLjU0LDYuODYtMS42MSwyLjA4LTEuMDcsMy43LTIuOTMsNC44OS01LjU4LDEuMTgtMi42NCwxLjc3LTYuMzMsMS43Ny0xMS4wNXMtLjU5LTguMjUtMS43Ny0xMC43OGMtMS4xOS0yLjU0LTIuNzQtNC4zMS00LjY3LTUuMzItMS45My0xLTQuMDQtMS41LTYuMzQtMS41aC0yMi4xdjM1Ljg0WiIvPgo8L2c+CjxnPgo8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0yNzQuNzYsMzQ0LjM4Yy0xLjk5LTQuNjQtOC40MS0xNC43Mi0yMC4xMy0xNC43MmgtMzIuNjZjLTEzLjQ3LDAtMTkuODIsMTAuODItMjEuNDgsMTQuOGwtODEuNTUsMTk5LjM1LTQuNCwxMC45Niw0Ni4wNy4zMWM2Ljk2LDAsMTEuNi0zLjMyLDEzLjU5LTkuMjhsMTUuNTgtNDQuMDloOTEuNjRsMTUuNTgsNDQuNDJjMi4zMiw2Ljk2LDYuNjMsOC45NSwxMy45Miw4Ljk1aDM3LjA5YzcuOTYsMCwxMS42LTIuOTgsOC4yOS0xMS4yN2wtODEuNTUtMTk5LjQzWk0xOTYuMjgsNDY5Ljg2bDM4LjczLTk3LjgyLDM4LjIsOTcuODJoLTc2LjkzWiIvPgo8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik02MDEuODYsNDQyLjUzYzEuMzctMS42LDIuNjctMy4yNCwzLjkxLTQuOTQsMjEuMzMtMjkuMzcsMTIuNDMtNzAuMTItMTYuMTUtOTEuMTMtMTMuNzgtMTAuMTMtMjkuODYtMTYuNjEtNDcuNTgtMTYuNjRsLTEzMy44My0uMjdjLTExLjg2Ljc3LTIxLjIzLDkuMjktMjEuMjMsMjEuNTFsLjAzLDIwMy42NywxODAuNTktLjNjMjEuMjYtLjA0LDM5LjQ1LTEyLjU0LDUwLjgzLTI5LjE5LDE1LjU2LTI1Ljk4LDkuMjEtNjUuMTctMTYuNTctODIuNzJaTTUzOS4wMiwzNzUuMDNjMTYuMzguNzUsMzEuMzMsMTAuOTYsMzAuNzQsMjcuNDUtLjU4LDE2LjExLTE1LjUzLDI0LjcxLTMyLjA5LDI0LjcxbC0xMDIuNjktLjA0LS4wOS01Mi4xM2gxMDQuMTNaTTU3Ny41OSw0OTdjLTEuNjgsNS4xNS03LjcyLDExLjc4LTE1Ljc0LDExLjhsLTEyNi44OC4xOS0uMDktNDMuMTMsMTA0LjQyLS42M2MzLjA4LS4wMiw4LjI1LS4wOCwxMS4zMy0uMDUsMTEuNC4xLDEzLjUzLjE1LDE5Ljg5LDQuNjUuMjQuMTcuNDcuMzQuNy41MSw2LjE0LDQuNyw4LjkzLDE4Ljg5LDYuMzksMjYuNjZaIi8+CjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTg3OC4yOCwzMjkuNjRsLTMyLjIxLS4wNGMtMy45NiwwLTcuMTcsMy4yLTcuMTcsNy4xNmwtLjAyLDE0Mi42OGMuMTYsMy4yNy4xOCw1Ljc4LjAzLDguNTFsLTU5Ljk2LTY4Ljg5LTY0Ljk0LTc0LjEyYy01Ljc0LTYuNTUtMTEuODgtMTEuOTUtMjAuNDYtMTQuMjItOS40OC0yLjUtMTkuMy0uNjEtMjYuOTcsNS40OS02Ljg1LDUuNDUtMTEuMDgsMTMuNzUtMTEuMSwyMy42N2wtLjAzLDE5NC43NywzMi4yMi4wMmM4LjA5LDAsMTQuNjUtNi41NiwxNC42NS0xNC42NWwtLjA1LTEyNy4zMi0uNDktMTQuNzQsNjAuNzgsNjkuMjIsNjUuMjIsNzQuODNjMTIuNjksMTQuNTYsMzMuNiwxNy44NCw0OC41LDQuMSw2LjE5LTUuNzEsOC4zNC0xMy4zNSw5LjE4LTIxLjcydi0xODcuNTljLS4wMS0zLjk1LTMuMjEtNy4xNi03LjE3LTcuMTZaIi8+CjwvZz4KPC9zdmc+Cg==" alt="ABN Group" />
+      <span class="x">×</span>
+      <span class="cl">Todo ABN</span>
+    </a>
+    <div class="menu">
+      <a href="#resumen">Resumen</a>
+      <a href="#como">Cómo</a>
+      <a href="#marcas">Marcas</a>
+      <a href="#calendario">Calendario</a>
+      <a href="#instalar">Instalar</a>
+      <a href="#preguntas">Preguntas</a>
+      <button class="pill" type="button" onclick="printDoc()"><i></i><span><span class="long">Descargar </span>PDF</span></button>
+    </div>
+  </div>
+  <span class="prog" id="prog"></span>
+</nav>
+
+<main>
+
+<!-- INICIO -->
+  <section class="blue hero" id="inicio" data-nav="blue">
+    <div class="globe" aria-hidden="true"><div class="g3">
+      <i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i>
+      <i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i>
+      <b style="--w:100%;--z:0px"></b><b style="--w:86.6%;--z:calc(var(--gs) * .25)"></b><b style="--w:86.6%;--z:calc(var(--gs) * -.25)"></b>
+    </div></div>
+    <div class="wrap">
+      <p class="lab eyebrow" data-r>ABN × Todo el equipo · Guía · Documentos con Claude</p>
+      <h1 data-r style="--d:1"><span class="g">Un buen documento</span> sale de una buena conversación.</h1>
+      <p class="lead" data-r style="--d:2">Contale a Claude qué querés comunicar y a quién. Pregunta lo que falta, propone un esquema y te devuelve un HTML para compartir.</p>
+      <div class="hstats" data-r style="--d:3">
+        <div><b>4</b><span>Marcas</span><em>ABN Group, ABN Digital, Hike y ABN Studio</em></div>
+        <div><b>1</b><span>Archivo</span><em>con los logos y las imágenes adentro</em></div>
+        <div><b>0</b><span>Programas para abrirlo</span><em>alcanza con un navegador</em></div>
+      </div>
+      <p class="docmeta" data-r style="--d:4"><span>Versión <b>1.0</b></span><span>Actualizado el <b>7 de diciembre de 2026</b></span><span>Autor <b>Hike by ABN</b></span></p>
+    </div>
+  </section>
+
+  <!-- 01 RESUMEN -->
+  <section class="sec" id="resumen" data-menu="Resumen">
+    <div class="wrap">
+      <div class="head">
+        <p class="lab" data-r><b>01</b> · Resumen</p>
+        <h2 data-r style="--d:1"><span class="g">La skill pregunta,</span> propone y después escribe.</h2>
+        <p class="lead" data-r style="--d:2">El diseño ya está resuelto. Lo que hace falta es entender bien el mensaje, y para eso la skill conversa con vos antes de escribir una línea.</p>
+      </div>
+      <div class="inc">
+        <div data-r><span class="n">01</span><h4>Pregunta antes de escribir</h4><p>Para quién es, qué tiene que pasar después de leerlo y cuál es el mensaje en una frase. Una pregunta por vez, siempre con una propuesta.</p></div>
+        <div data-r style="--d:1"><span class="n">02</span><h4>Usa el diseño de la casa</h4><p>Bloques de color, títulos en dos tonos, barra con menú y PDF. Cambian el logo y los colores según la marca que elijas.</p></div>
+        <div data-r style="--d:2"><span class="n">03</span><h4>Sale en un solo archivo</h4><p>Un HTML con todo adentro, que se manda por Slack o por mail y se abre con doble clic. El PDF sale del botón del documento.</p></div>
+      </div>
+      <div class="ref" data-r><p class="t">Qué necesitás</p><p><b>Claude con la skill instalada:</b> en claude.ai, en la app de escritorio o en Claude Code. Cómo instalarla está en <a class="lnk" href="#instalar">Instalar</a>.</p></div>
+    </div>
+  </section>
+
+  <!-- 02 CÓMO FUNCIONA -->
+  <section class="sec soft" id="como" data-menu="Cómo">
+    <div class="wrap">
+      <div class="head">
+        <p class="lab" data-r><b>02</b> · Cómo funciona</p>
+        <h2 data-r style="--d:1"><span class="g">Seis pasos</span> de la idea al documento.</h2>
+        <p class="lead" data-r style="--d:2">La mitad de los pasos son conversación. Cuanto mejor queda el mensaje, menos vueltas da el documento.</p>
+      </div>
+      <div class="steps three">
+        <div class="step now" data-r><span class="n">01</span><h4>Elegís la marca</h4><p>ABN Group, ABN Digital, Hike o ABN Studio. Define el logo y los colores.</p><span class="own">Vos</span></div>
+        <div class="step" data-r style="--d:1"><span class="n">02</span><h4>Contás qué querés comunicar</h4><p>Pegás notas, planillas o mails. Claude lee todo antes de preguntar.</p><span class="own">Vos</span></div>
+        <div class="step" data-r style="--d:2"><span class="n">03</span><h4>Confirmás el mensaje</h4><p>Claude propone la frase principal del documento y la ajustan juntos.</p><span class="own">Vos y Claude</span></div>
+        <div class="step" data-r><span class="n">04</span><h4>Aprobás el esquema</h4><p>Las secciones, una línea cada una, antes de escribir.</p><span class="own">Vos</span></div>
+        <div class="step" data-r style="--d:1"><span class="n">05</span><h4>Claude lo arma y lo revisa</h4><p>Escribe el contenido, lo arma con el diseño y revisa que nada se rompa.</p><span class="own">Claude</span></div>
+        <div class="step" data-r style="--d:2"><span class="n">06</span><h4>Iteran hasta que quede</h4><p>Cada cambio sube la versión y suma una fila al historial.</p><span class="own">Vos y Claude</span></div>
+      </div>
+
+      <div class="sub"><h3 data-r><span class="g">Qué pasa</span> por adentro.</h3></div>
+      <div class="arch" data-r>
+        <div class="acol"><p class="ah">Lo que traés</p>
+          <div class="anode"><b>Tu material</b><span>Notas, planillas, mails, capturas</span></div>
+          <div class="anode"><b>La conversación</b><span>Marca, lector y mensaje</span></div>
+        </div>
+        <div class="arw" aria-hidden="true"></div>
+        <div class="acol hub"><p class="ah">La skill</p>
+          <div class="anode"><b>Claude</b><span>Escribe el contenido con los bloques</span></div>
+          <div class="anode"><b>armar.py</b><span>Pone el diseño, los logos y lo revisa</span></div>
+        </div>
+        <div class="arw" aria-hidden="true"></div>
+        <div class="acol"><p class="ah">Lo que sale</p>
+          <div class="anode"><b>Documento HTML</b><span>Un archivo, cualquier navegador</span></div>
+          <div class="anode"><b>PDF</b><span>Desde el botón del documento</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 MARCAS -->
+  <section class="sec" id="marcas" data-menu="Marcas">
+    <div class="wrap">
+      <div class="head">
+        <p class="lab" data-r><b>03</b> · Marcas</p>
+        <h2 data-r style="--d:1"><span class="g">Cada marca</span> tiene su logo y sus colores.</h2>
+        <p class="lead" data-r style="--d:2">Es la primera pregunta de la skill. Los bloques, la tipografía y las reglas son los mismos para las cuatro.</p>
+      </div>
+      <div class="tw" data-r>
+        <table class="tbl">
+          <thead><tr><th>Marca</th><th>Para qué</th><th>Bloques de color</th><th>Texto en color</th></tr></thead>
+          <tbody>
+            <tr><td class="id">ABN Group</td><td>Lo institucional y lo que es de todo el grupo</td><td>Azul cobalto</td><td><code>#002FA1</code></td></tr>
+            <tr><td class="id">ABN Digital</td><td>Medios, performance y cuentas de la agencia</td><td>Índigo con brillos verde y azul</td><td><code>#16765A</code></td></tr>
+            <tr><td class="id">Hike</td><td>Tecnología, datos, nube y productos de Hike</td><td>Azul cobalto</td><td><code>#002FA1</code></td></tr>
+            <tr><td class="id">ABN Studio</td><td>Contenido, creatividad y producción</td><td>Carbón con brillos naranjas</td><td><code>#AD4A0A</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="sub"><h3 data-r><span class="g">Qué cambia</span> y qué no.</h3></div>
+      <div class="cols2">
+        <div data-r><h4>Cambia con la marca</h4><ul>
+          <li>El logo de la barra, en blanco sobre los bloques y en color sobre fondo claro.</li>
+          <li>El color de los bloques, de los títulos y de los detalles.</li>
+          <li>El ícono de la pestaña y el pie del documento.</li>
+        </ul></div>
+        <div class="no" data-r style="--d:1"><h4>No cambia</h4><ul>
+          <li>Los bloques y cómo se arman las secciones.</li>
+          <li>La tipografía: Inter Tight para títulos e Inter para el texto.</li>
+          <li>Las reglas de escritura y lo que nunca va en un documento.</li>
+        </ul></div>
+      </div>
+      <p class="fine" data-r>Si el documento es para un cliente, se puede usar su color con <code>&lt;meta name="color"&gt;</code>. El logo sigue siendo el de la marca de ABN.</p>
+    </div>
+  </section>
+
+  <!-- 04 CALENDARIO -->
+  <section class="sec blue" id="calendario" data-menu="Calendario" data-nav="blue">
+    <div class="wrap">
+      <div class="head">
+        <p class="lab" data-r><b>04</b> · Calendario</p>
+        <h2 data-r style="--d:1"><span class="g">Un calendario</span> como el de feriados.</h2>
+        <p class="lead" data-r style="--d:2">Para planes, ciclos y lanzamientos. Le pasás las fechas y la skill pinta las etapas, los hitos y los feriados. Este es un ejemplo ilustrativo.</p>
+      </div>
+      <div class="calkey" data-r><span><i class="r1"></i>Inscripción</span><span><i class="r2"></i>Cursada</span><span><i class="r3"></i>Entrega de trabajos</span><span><i class="h"></i>Hito</span><span><i class="f">12</i>Feriado</span><span><i class="v"></i>Día con recordatorio</span></div>
+      <div class="cal"><div class="mon" data-r style="--d:0"><h4>Marzo</h4><div class="cg"><span class="wd">L</span><span class="wd">M</span><span class="wd">M</span><span class="wd">J</span><span class="wd">V</span><span class="wd">S</span><span class="wd">D</span><span class="d r1 hit" title="1: Inscripción; Abre la inscripción">1</span><span class="d r1" title="2: Inscripción">2</span><span class="d r1" title="3: Inscripción">3</span><span class="d r1" title="4: Inscripción">4</span><span class="d r1" title="5: Inscripción">5</span><span class="d we r1" title="6: Inscripción">6</span><span class="d we r1" title="7: Inscripción">7</span><span class="d r1 av" title="8: Inscripción; Día con recordatorio">8</span><span class="d r1" title="9: Inscripción">9</span><span class="d r1" title="10: Inscripción">10</span><span class="d r1" title="11: Inscripción">11</span><span class="d r1" title="12: Inscripción">12</span><span class="d we">13</span><span class="d we">14</span><span class="d r2 hit" title="15: Cursada; Primera clase">15</span><span class="d r2" title="16: Cursada">16</span><span class="d r2" title="17: Cursada">17</span><span class="d r2" title="18: Cursada">18</span><span class="d r2" title="19: Cursada">19</span><span class="d we r2" title="20: Cursada">20</span><span class="d we r2" title="21: Cursada">21</span><span class="d r2" title="22: Cursada">22</span><span class="d r2" title="23: Cursada">23</span><span class="d r2 fer" title="24: Cursada; Día de la Memoria">24</span><span class="d r2 fer" title="25: Cursada; Jueves Santo, no laborable">25</span><span class="d r2 fer" title="26: Cursada; Viernes Santo">26</span><span class="d we r2" title="27: Cursada">27</span><span class="d we r2" title="28: Cursada">28</span><span class="d r2" title="29: Cursada">29</span><span class="d r2" title="30: Cursada">30</span><span class="d r2" title="31: Cursada">31</span></div><ul class="ev"><li class="h"><b>1</b><span>Abre la inscripción</span></li><li class="h"><b>15</b><span>Primera clase</span></li><li class="f"><b>24</b><span>Día de la Memoria</span></li><li class="f"><b>25</b><span>Jueves Santo, no laborable</span></li><li class="f"><b>26</b><span>Viernes Santo</span></li></ul></div><div class="mon" data-r style="--d:1"><h4>Abril</h4><div class="cg"><span class="wd">L</span><span class="wd">M</span><span class="wd">M</span><span class="wd">J</span><span class="wd">V</span><span class="wd">S</span><span class="wd">D</span><span class="d e"></span><span class="d e"></span><span class="d e"></span><span class="d r2" title="1: Cursada">1</span><span class="d r2 fer" title="2: Cursada; Día de Malvinas">2</span><span class="d we r2" title="3: Cursada">3</span><span class="d we r2" title="4: Cursada">4</span><span class="d r2" title="5: Cursada">5</span><span class="d r2" title="6: Cursada">6</span><span class="d r2" title="7: Cursada">7</span><span class="d r2" title="8: Cursada">8</span><span class="d r2" title="9: Cursada">9</span><span class="d we r2" title="10: Cursada">10</span><span class="d we r2" title="11: Cursada">11</span><span class="d r2" title="12: Cursada">12</span><span class="d r2" title="13: Cursada">13</span><span class="d r2" title="14: Cursada">14</span><span class="d r2" title="15: Cursada">15</span><span class="d r2" title="16: Cursada">16</span><span class="d we r2" title="17: Cursada">17</span><span class="d we r2" title="18: Cursada">18</span><span class="d r2" title="19: Cursada">19</span><span class="d r2" title="20: Cursada">20</span><span class="d r2" title="21: Cursada">21</span><span class="d r2" title="22: Cursada">22</span><span class="d r2" title="23: Cursada">23</span><span class="d we r2" title="24: Cursada">24</span><span class="d we r2" title="25: Cursada">25</span><span class="d r2" title="26: Cursada">26</span><span class="d r2" title="27: Cursada">27</span><span class="d r2" title="28: Cursada">28</span><span class="d r2" title="29: Cursada">29</span><span class="d r2" title="30: Cursada">30</span></div><ul class="ev"><li class="f"><b>2</b><span>Día de Malvinas</span></li></ul></div><div class="mon" data-r style="--d:2"><h4>Mayo</h4><div class="cg"><span class="wd">L</span><span class="wd">M</span><span class="wd">M</span><span class="wd">J</span><span class="wd">V</span><span class="wd">S</span><span class="wd">D</span><span class="d e"></span><span class="d e"></span><span class="d e"></span><span class="d e"></span><span class="d e"></span><span class="d we r2 fer" title="1: Cursada; Día del Trabajador">1</span><span class="d we r2" title="2: Cursada">2</span><span class="d r2" title="3: Cursada">3</span><span class="d r2" title="4: Cursada">4</span><span class="d r2" title="5: Cursada">5</span><span class="d r2" title="6: Cursada">6</span><span class="d r2" title="7: Cursada">7</span><span class="d we r2" title="8: Cursada">8</span><span class="d we r2" title="9: Cursada">9</span><span class="d r2" title="10: Cursada">10</span><span class="d r2" title="11: Cursada">11</span><span class="d r2" title="12: Cursada">12</span><span class="d r2" title="13: Cursada">13</span><span class="d r2" title="14: Cursada">14</span><span class="d we r2" title="15: Cursada">15</span><span class="d we r2" title="16: Cursada">16</span><span class="d r2" title="17: Cursada">17</span><span class="d r2" title="18: Cursada">18</span><span class="d r2" title="19: Cursada">19</span><span class="d r2" title="20: Cursada">20</span><span class="d r2" title="21: Cursada">21</span><span class="d we r2" title="22: Cursada">22</span><span class="d we r2" title="23: Cursada">23</span><span class="d r2" title="24: Cursada">24</span><span class="d r2 fer" title="25: Cursada; Revolución de Mayo">25</span><span class="d r2" title="26: Cursada">26</span><span class="d r2" title="27: Cursada">27</span><span class="d r2" title="28: Cursada">28</span><span class="d we r2" title="29: Cursada">29</span><span class="d we r2" title="30: Cursada">30</span><span class="d r2" title="31: Cursada">31</span></div><ul class="ev"><li class="f"><b>1</b><span>Día del Trabajador</span></li><li class="f"><b>25</b><span>Revolución de Mayo</span></li></ul></div><div class="mon" data-r style="--d:3"><h4>Junio</h4><div class="cg"><span class="wd">L</span><span class="wd">M</span><span class="wd">M</span><span class="wd">J</span><span class="wd">V</span><span class="wd">S</span><span class="wd">D</span><span class="d e"></span><span class="d r2" title="1: Cursada">1</span><span class="d r2" title="2: Cursada">2</span><span class="d r2" title="3: Cursada">3</span><span class="d r2" title="4: Cursada">4</span><span class="d we r2" title="5: Cursada">5</span><span class="d we r2" title="6: Cursada">6</span><span class="d r2" title="7: Cursada">7</span><span class="d r2" title="8: Cursada">8</span><span class="d r2" title="9: Cursada">9</span><span class="d r2" title="10: Cursada">10</span><span class="d r2" title="11: Cursada">11</span><span class="d we">12</span><span class="d we">13</span><span class="d r3" title="14: Entrega de trabajos">14</span><span class="d r3" title="15: Entrega de trabajos">15</span><span class="d r3" title="16: Entrega de trabajos">16</span><span class="d r3" title="17: Entrega de trabajos">17</span><span class="d r3" title="18: Entrega de trabajos">18</span><span class="d we r3" title="19: Entrega de trabajos">19</span><span class="d we r3 fer" title="20: Entrega de trabajos; Día de la Bandera">20</span><span class="d r3 fer av" title="21: Entrega de trabajos; Paso a la Inmortalidad de Güemes, trasladado; Día con recordatorio">21</span><span class="d r3" title="22: Entrega de trabajos">22</span><span class="d r3 av" title="23: Entrega de trabajos; Día con recordatorio">23</span><span class="d r3" title="24: Entrega de trabajos">24</span><span class="d r3 hit" title="25: Entrega de trabajos; Cierre del curso">25</span><span class="d we">26</span><span class="d we">27</span><span class="d">28</span><span class="d">29</span><span class="d">30</span></div><ul class="ev"><li class="f"><b>20</b><span>Día de la Bandera</span></li><li class="f"><b>21</b><span>Paso a la Inmortalidad de Güemes, trasladado</span></li><li class="h"><b>25</b><span>Cierre del curso</span></li></ul></div></div>
+      <p class="calsrc" data-r>Fechas del curso ilustrativas. Feriados nacionales de Argentina según la Ley 27.399 y el calendario 2027 publicado por La Nación en diciembre de 2026.</p>
+    </div>
+  </section>
+
+  <!-- 05 EJEMPLO DE CONVERSACIÓN -->
+  <section class="sec soft" id="conversacion">
+    <div class="wrap">
+      <div class="head">
+        <p class="lab" data-r><b>05</b> · Conversación</p>
+        <h2 data-r style="--d:1"><span class="g">Así es</span> el ida y vuelta.</h2>
+        <p class="lead" data-r style="--d:2">Cuatro momentos de una conversación para armar un comunicado. Cada pregunta viene con una propuesta.</p>
+      </div>
+      <div class="slks">
+        <div class="slk" data-r>
+          <div class="when"><span class="badge val">Paso 1</span>La marca</div>
+          <div class="msg"><span class="ava">C</span><div>
+            <p class="who">Claude<em>10:02</em></p>
+            <div class="txt"><p>¿Con qué marca sale el documento?</p><ul><li>ABN Group</li><li>ABN Digital</li><li>Hike</li><li>ABN Studio</li></ul><p>Por lo que contás, propongo <b>ABN Group</b>: es para todo el equipo.</p></div>
+          </div></div>
+        </div>
+        <div class="slk" data-r style="--d:1">
+          <div class="when"><span class="badge val">Paso 2</span>El lector</div>
+          <div class="msg"><span class="ava">C</span><div>
+            <p class="who">Claude<em>10:04</em></p>
+            <div class="txt"><p>¿Qué tiene que hacer alguien después de leerlo, y para cuándo?</p><p>Si es pedir las vacaciones, ¿hay una fecha límite?</p></div>
+          </div></div>
+        </div>
+        <div class="slk" data-r>
+          <div class="when"><span class="badge val">Paso 3</span>El mensaje</div>
+          <div class="msg"><span class="ava">C</span><div>
+            <p class="who">Claude<em>10:07</em></p>
+            <div class="txt"><p>Propongo este título: <b>"Las vacaciones de invierno se piden hasta el 30 de mayo."</b></p><p>¿Va, o lo cambiamos?</p></div>
+          </div></div>
+        </div>
+        <div class="slk" data-r style="--d:1">
+          <div class="when"><span class="badge val">Paso 4</span>El esquema</div>
+          <div class="msg"><span class="ava">C</span><div>
+            <p class="who">Claude<em>10:09</em></p>
+            <div class="txt"><p>Cuatro secciones:</p><ul><li>Qué cambia este año</li><li>Cómo pedirlas, paso a paso</li><li>Preguntas frecuentes</li><li>A quién escribir</li></ul><p>¿Lo armo así?</p></div>
+          </div></div>
+        </div>
+      </div>
+      <p class="fine" data-r>Conversación ilustrativa.</p>
+    </div>
+  </section>
+
+  <!-- 06 INSTALAR -->
+  <section class="sec" id="instalar" data-menu="Instalar">
+    <div class="wrap">
+      <div class="head">
+        <p class="lab" data-r><b>06</b> · Instalar</p>
+        <h2 data-r style="--d:1"><span class="g">Se instala una vez</span> y queda para siempre.</h2>
+        <p class="lead" data-r style="--d:2">La skill vive en un repo público de GitHub. No hace falta tener cuenta de GitHub para instalarla.</p>
+      </div>
+      <div class="gsteps">
+        <div class="gstep" data-r><span class="n">01</span><div><h4>Agregá el marketplace de ABN</h4><p>En claude.ai o en la app de escritorio, entrá a <b>Customize</b>, después a <b>Plugins</b>, tocá <b>Add marketplace</b> y pegá esto:</p>
+          <div class="code"><div class="code-h"><span>Marketplace</span><button type="button" data-copy>Copiar</button></div><pre><code>abn-digital/abn-documentos</code></pre></div></div></div>
+        <div class="gstep" data-r><span class="n">02</span><div><h4>Instalá el plugin abn</h4><p>Aparece en la lista del marketplace. Instalalo y listo.</p>
+          <div class="callout tip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg><span>La skill necesita que tu cuenta tenga habilitada la ejecución de código. Si no la ves, pedíselo a quien administra Claude en ABN.</span></div></div></div>
+        <div class="gstep" data-r><span class="n">03</span><div><h4>Pedí un documento</h4><p>En una conversación nueva, contá lo que querés comunicar y pegá tu material:</p>
+          <div class="code"><div class="code-h"><span>Ejemplo</span><button type="button" data-copy>Copiar</button></div><pre><code>Armá un documento para contarle a todo el equipo cómo se piden las vacaciones de invierno.</code></pre></div></div></div>
+        <div class="gstep" data-r><span class="n">04</span><div><h4>En Claude Code, dos comandos</h4><p>Si usás Claude Code en la terminal, agregá el marketplace e instalá el plugin. Después la pedís con <code>/abn:documento-abn</code> o con tus palabras.</p>
+          <div class="code"><div class="code-h"><span>Claude Code</span><button type="button" data-copy>Copiar</button></div><pre><code>/plugin marketplace add abn-digital/abn-documentos
+/plugin install abn@abn-documentos</code></pre></div>
+          <div class="callout warn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></svg><span><b>Hace falta Python 3.</b> En Mac viene con las herramientas de desarrollo: si no lo tenés, corré <code>xcode-select --install</code>.</span></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 PREGUNTAS -->
+  <section class="sec soft" id="preguntas" data-menu="Preguntas">
+    <div class="wrap">
+      <div class="head">
+        <p class="lab" data-r><b>07</b> · Preguntas</p>
+        <h2 data-r style="--d:1"><span class="g">Lo que suele</span> preguntarse.</h2>
+      </div>
+      <div class="faq">
+        <details data-r><summary>¿Cómo lo comparto?</summary><div><p>Mandá el archivo <code>.html</code> por Slack o por mail: tiene todo adentro y se abre con doble clic. Si preferís un PDF, abrilo y tocá "Descargar PDF".</p></div></details>
+        <details data-r><summary>¿Puedo usar el color de un cliente?</summary><div><p>Sí. Pasale a Claude el color en hexadecimal o el sitio del cliente. Los bloques toman ese color y el logo sigue siendo el de la marca de ABN.</p></div></details>
+        <details data-r><summary>¿Y si después quiero cambiar algo?</summary><div><p>Pedíselo a Claude en la misma conversación. Edita el contenido, vuelve a armar el documento y sube la versión en la ficha.</p></div></details>
+        <details data-r><summary>¿Puedo poner imágenes o capturas?</summary><div><p>Sí, van adentro del archivo. Antes de pasarlas, tapá mails, teléfonos, DNI o cualquier dato que no deba verse.</p></div></details>
+        <details data-r><summary>¿Qué no tengo que pegar en la conversación?</summary><div><p>Contraseñas, tokens ni claves de nada. Si el documento tiene que decir dónde está una credencial, que diga dónde está y quién la administra, nunca la credencial.</p></div></details>
+        <details data-r><summary>¿Falta un bloque que necesito?</summary><div><p>Pedile a Claude que lo resuelva con los bloques que hay y avisá en el repo: si sirve para más documentos, se suma al sistema.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 REGLAS -->
+  <section class="sec" id="reglas">
+    <div class="wrap">
+      <div class="head">
+        <p class="lab" data-r><b>08</b> · Reglas</p>
+        <h2 data-r style="--d:1"><span class="g">Cuatro cosas</span> que un documento nunca lleva.</h2>
+        <p class="lead" data-r style="--d:2">La skill las revisa antes de entregar y el armado frena si encuentra algo con forma de credencial.</p>
+      </div>
+      <div class="inc two">
+        <div data-r><span class="n">01</span><h4>Credenciales</h4><p>Ni contraseñas, ni tokens, ni claves. Tampoco en las capturas.</p></div>
+        <div data-r style="--d:1"><span class="n">02</span><h4>Números sin fuente</h4><p>Cada número dice de dónde sale y de qué fecha es. Lo que no se sabe va como pregunta abierta.</p></div>
+        <div data-r><span class="n">03</span><h4>Cosas inventadas</h4><p>Ni citas que nadie dijo, ni resultados supuestos. Los ejemplos van rotulados como ilustrativos.</p></div>
+        <div data-r style="--d:1"><span class="n">04</span><h4>Sellos de secreto</h4><p>Un documento que se comparte por link no es secreto. Si es interno, lleva el chip "Uso interno".</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FICHA -->
+  <section class="blue close" id="ficha" data-nav="blue">
+    <div class="wrap">
+      <p class="lab" data-r>Ficha del documento</p>
+      <h2 data-r style="--d:1"><span class="g">Quién lo mantiene</span> y qué cambió.</h2>
+      <div class="people">
+        <div class="person" data-r><span>Mantiene</span><b>Hike by ABN</b><p>El equipo que armó el sistema</p></div>
+        <div class="person" data-r style="--d:1"><span>Para</span><b>Todo ABN</b><p>Cualquiera que tenga que comunicar algo</p></div>
+        <div class="person" data-r style="--d:2"><span>Repo</span><b>abn-documentos</b><p>github.com/abn-digital/abn-documentos</p></div>
+      </div>
+      <table class="hist" data-r>
+        <thead><tr><th>Versión</th><th>Fecha</th><th>Qué cambió</th></tr></thead>
+        <tbody>
+          <tr><td>1.0</td><td>7 dic 2026</td><td>Primera versión: cuatro marcas, catálogo de bloques, calendario y armado en un solo archivo.</td></tr>
+        </tbody>
+      </table>
+      <div class="acts" data-r>
+        <button class="pill w" type="button" onclick="printDoc()"><i></i>Descargar PDF</button>
+        <a class="tl" href="#inicio">Volver arriba</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap foot">
+    <span>© 2026 ABN Group · Guía del sistema de documentos · Versión 1.0, 7 de diciembre de 2026</span>
+    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjEwNi44IDMyMS44IDc4Ni4zIDM1Ni4zIj4KPGRlZnM+CjxzdHlsZT4KLmNscy0xIHsKZmlsbDogIzIzMjMyMzsKfQo8L3N0eWxlPgo8L2RlZnM+CjxnPgo8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0zNDUuMzUsNjcwLjM0Yy01LjAxLjA3LTkuMTUtLjctMTIuNDUtMi4zMS0zLjI4LTEuNjEtNS44Ni00LjA2LTcuNzItNy4zNS0xLjg2LTMuMjktMy4xOS03LjQ4LTMuOTctMTIuNTUtLjc5LTUuMDgtMS4xOS0xMS4wOS0xLjE5LTE4LjAzcy40Mi0xMi40OCwxLjIzLTE3LjQ5Yy44My01LjAxLDIuMjQtOS4xOCw0LjI1LTEyLjUxLDEuOTktMy4zMiw0LjczLTUuODEsOC4yMS03LjQ2LDMuNDYtMS42NCw3LjgxLTIuNDcsMTMuMDMtMi40NywyLjc5LDAsNS42OS4xMSw4LjcuMzMsMywuMjIsNS45NC41NCw4Ljc5Ljk3LDIuODYuNDMsNS41Mi45Myw3Ljk0LDEuNXY2LjQ0Yy0xLjQzLS4yMi0zLjQyLS40NS02LjAxLS43LTIuNTctLjI1LTUuNDUtLjQ1LTguNjQtLjU5LTMuMTgtLjE0LTYuMzUtLjIxLTkuNDktLjIxLTUuMTUsMC05LjE0LDEuMDUtMTEuOTcsMy4xNi0yLjgyLDIuMTEtNC43OSw1LjU1LTUuOSwxMC4zMS0xLjExLDQuNzYtMS42NSwxMS4wMy0xLjY1LDE4Ljg0LDAsNi4yOS4zLDExLjUyLjkxLDE1LjY3LjYxLDQuMTUsMS42Myw3LjQ0LDMuMDYsOS44NywxLjQyLDIuNDMsMy4zOCw0LjE3LDUuODUsNS4yMSwyLjQ3LDEuMDQsNS41OSwxLjU2LDkuMzksMS41NiwzLjM3LDAsNi44NC0uNDMsMTAuNDEtMS4yOSwzLjU4LS44Niw2LjYxLTEuNzksOS4xMy0yLjc5di0yMy4yOWgtMTkuMTF2LTYuMzNjMS4zNi0uMjIsMy0uMzksNC45NC0uNTQsMS45My0uMTUsMy45OC0uMjcsNi4xNy0uMzgsMi4xOC0uMSw0LjM4LS4xNiw2LjYtLjE2LDEuODUsMCwzLjYxLjAyLDUuMjUuMDUsMS42NS4wMywzLjA3LjE2LDQuMy4zN3Y0MS42NGgtNi4yM2wtMS4yOC01LjU4Yy0yLjU3LDEuMjktNS44NSwyLjYxLTkuODIsMy45Ny0zLjk3LDEuMzYtOC4yMSwyLjA3LTEyLjczLDIuMTRaIi8+CjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTM5OC4xNiw2NjkuODF2LTc4Ljk5aDMxLjEzYzIuNTcsMCw1LjA4LjMsNy41MS45MSwyLjQyLjYxLDQuNjIsMS43NCw2LjU5LDMuMzgsMS45NywxLjY1LDMuNTMsMy45OSw0LjY3LDcuMDMsMS4xNSwzLjA0LDEuNzIsNy4wMywxLjcyLDExLjk3LDAsNC4yOS0uNDcsNy44MS0xLjQsMTAuNTctLjkzLDIuNzYtMi4xNCw0Ljk0LTMuNjUsNi41NS0xLjUsMS42MS0zLjEzLDIuNzktNC44OSwzLjU0LTEuNzUuNzUtMy40NSwxLjI3LTUuMDksMS41NWwxNi4yLDMzLjQ5aC04LjY5bC0xNS4zNS0zMi4zYy0xLjE1LDAtMi41Ny0uMDMtNC4zLS4xLTEuNzEtLjA4LTMuNTQtLjExLTUuNDctLjExcy0zLjgxLS4wMy01LjY0LS4xYy0xLjgyLS4wNy0zLjQxLS4xMS00Ljc3LS4xMXYzMi43NGgtOC41OFpNNDA2Ljc0LDYzMC41M2gyMS4yNWMxLjg2LDAsMy41OC0uMjIsNS4xNS0uNjUsMS41Ny0uNDMsMi45Ny0xLjIzLDQuMTktMi40MSwxLjIxLTEuMTgsMi4xOC0yLjg1LDIuOS01LC43MS0yLjE0LDEuMDctNC45MywxLjA3LTguMzdzLS4zNi01Ljk2LTEuMDctNy45OWMtLjcyLTIuMDQtMS43LTMuNjItMi45Ni00LjcyLTEuMjUtMS4xMS0yLjY3LTEuODYtNC4yNC0yLjI1LTEuNTctLjQtMy4yNi0uNTktNS4wNC0uNTloLTIxLjI1djMxLjk4WiIvPgo8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik00OTguMDcsNjcwLjQ1Yy01LjA4LDAtOS41My0uNDgtMTMuMzYtMS40NS0zLjgzLS45Ny03LjAxLTIuODEtOS41NS01LjUzLTIuNTQtMi43Mi00LjQ0LTYuNzMtNS42OS0xMi4wMi0xLjI1LTUuMjktMS44Ny0xMi4yMy0xLjg3LTIwLjgycy42NC0xNS41NCwxLjkzLTIwLjg3YzEuMjgtNS4zMywzLjIxLTkuNCw1LjgtMTIuMjMsMi41Ny0yLjgyLDUuNzUtNC43Niw5LjU1LTUuNzksMy43OC0xLjA0LDguMTktMS41NiwxMy4xOS0xLjU2czkuNjQuNTIsMTMuNDcsMS41NmMzLjgzLDEuMDQsNy4wMSwyLjk3LDkuNTUsNS43OSwyLjU0LDIuODMsNC40MSw2LjkxLDUuNjQsMTIuMjMsMS4yMSw1LjMzLDEuODMsMTIuMjksMS44MywyMC44N3MtLjYzLDE1LjUzLTEuODksMjAuODJjLTEuMjUsNS4zLTMuMTQsOS4zLTUuNjgsMTIuMDItMi41NCwyLjcyLTUuNzEsNC41Ni05LjUsNS41My0zLjc4Ljk3LTguMjYsMS40NS0xMy40MiwxLjQ1Wk00OTguMDcsNjYyLjgzYzQuMDEsMCw3LjQxLS4zOSwxMC4yLTEuMTgsMi43OC0uNzksNS4wNS0yLjMxLDYuODEtNC41NiwxLjc2LTIuMjUsMy4wMy01LjQ5LDMuODEtOS43MS43OS00LjIyLDEuMTktOS44MSwxLjE5LTE2Ljc1cy0uNDItMTMuMDItMS4yMy0xNy4zOWMtLjgzLTQuMzYtMi4xMi03LjY1LTMuODctOS44Ny0xLjc2LTIuMjItNC4wMS0zLjY5LTYuNzctNC40LTIuNzUtLjcyLTYuMTQtMS4wNy0xMC4xNC0xLjA3LTMuNzEsMC02Ljk1LjM2LTkuNzEsMS4wNy0yLjc1LjcyLTUuMDQsMi4xOC02Ljg3LDQuNC0xLjgyLDIuMjItMy4xOCw1LjUxLTQuMDgsOS44Ny0uOSw0LjM3LTEuMzQsMTAuMTYtMS4zNCwxNy4zOXMuMzcsMTIuNTIsMS4xMywxNi43NWMuNzUsNC4yMiwxLjk4LDcuNDYsMy43LDkuNzEsMS43MSwyLjI1LDMuOTgsMy43Nyw2LjgxLDQuNTYsMi44My43OSw2LjI4LDEuMTgsMTAuMzUsMS4xOFoiLz4KPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNNTc3LjI4LDY3MC40NWMtNC40NCwwLTguNDQtLjQtMTIuMDItMS4xOC0zLjU5LS43OS02LjY0LTIuMTMtOS4xOC00LjAyLTIuNTUtMS45LTQuNS00LjQ3LTUuODYtNy43My0xLjM1LTMuMjUtMi4wNC03LjMyLTIuMDQtMTIuMTh2LTU0LjUyaDguNTl2NTQuNTJjMCw0LjUxLjgsOC4wMSwyLjQxLDEwLjUyLDEuNjEsMi41LDMuOTUsNC4yNyw3LjAzLDUuMzEsMy4wNywxLjA0LDYuNzUsMS41NSwxMS4wNSwxLjU1czcuOTgtLjUyLDExLjA1LTEuNTVjMy4wNy0xLjA0LDUuNDItMi44MSw3LjAzLTUuMzEsMS42MS0yLjUsMi40MS02LjAxLDIuNDEtMTAuNTJ2LTU0LjUyaDguNTh2NTQuNTJjMCw0Ljg2LS42OCw4LjkzLTIuMDQsMTIuMTgtMS4zNiwzLjI1LTMuMzEsNS44My01Ljg1LDcuNzMtMi41NCwxLjg5LTUuNiwzLjI0LTkuMTgsNC4wMi0zLjU4Ljc5LTcuNTgsMS4xOC0xMi4wMiwxLjE4WiIvPgo8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik02MjcuOTMsNjY5Ljgxdi03OC45OWgzMS40NWMyLjI4LDAsNC42Mi4zLDcuMDIuOTEsMi40LjYxLDQuNjMsMS43OSw2LjcxLDMuNTQsMi4wNywxLjc1LDMuNzQsNC4yOSw1LDcuNjIsMS4yNSwzLjMyLDEuODcsNy43MSwxLjg3LDEzLjE1cy0uNjYsMTAuMDctMS45OCwxMy40N2MtMS4zMywzLjQtMy4wNSw2LjAxLTUuMTYsNy44My0yLjExLDEuODMtNC4zOCwzLjA2LTYuODEsMy43LTIuNDMuNjUtNC44Ljk3LTcuMDguOTctMS4wNywwLTIuNjYtLjAzLTQuNzMtLjEtMi4wNy0uMDctNC4yNy0uMTYtNi41OS0uMjctMi4zMy0uMTEtNC41LS4yMy02LjUtLjM4LTItLjE0LTMuNTQtLjI1LTQuNjEtLjMydjI4Ljg3aC04LjU5Wk02MzYuNTIsNjM0LjM5aDIxLjM2YzIuNSwwLDQuNzktLjU0LDYuODYtMS42MSwyLjA4LTEuMDcsMy43LTIuOTMsNC44OS01LjU4LDEuMTgtMi42NCwxLjc3LTYuMzMsMS43Ny0xMS4wNXMtLjU5LTguMjUtMS43Ny0xMC43OGMtMS4xOS0yLjU0LTIuNzQtNC4zMS00LjY3LTUuMzItMS45My0xLTQuMDQtMS41LTYuMzQtMS41aC0yMi4xdjM1Ljg0WiIvPgo8L2c+CjxnPgo8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0yNzQuNzYsMzQ0LjM4Yy0xLjk5LTQuNjQtOC40MS0xNC43Mi0yMC4xMy0xNC43MmgtMzIuNjZjLTEzLjQ3LDAtMTkuODIsMTAuODItMjEuNDgsMTQuOGwtODEuNTUsMTk5LjM1LTQuNCwxMC45Niw0Ni4wNy4zMWM2Ljk2LDAsMTEuNi0zLjMyLDEzLjU5LTkuMjhsMTUuNTgtNDQuMDloOTEuNjRsMTUuNTgsNDQuNDJjMi4zMiw2Ljk2LDYuNjMsOC45NSwxMy45Miw4Ljk1aDM3LjA5YzcuOTYsMCwxMS42LTIuOTgsOC4yOS0xMS4yN2wtODEuNTUtMTk5LjQzWk0xOTYuMjgsNDY5Ljg2bDM4LjczLTk3LjgyLDM4LjIsOTcuODJoLTc2LjkzWiIvPgo8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik02MDEuODYsNDQyLjUzYzEuMzctMS42LDIuNjctMy4yNCwzLjkxLTQuOTQsMjEuMzMtMjkuMzcsMTIuNDMtNzAuMTItMTYuMTUtOTEuMTMtMTMuNzgtMTAuMTMtMjkuODYtMTYuNjEtNDcuNTgtMTYuNjRsLTEzMy44My0uMjdjLTExLjg2Ljc3LTIxLjIzLDkuMjktMjEuMjMsMjEuNTFsLjAzLDIwMy42NywxODAuNTktLjNjMjEuMjYtLjA0LDM5LjQ1LTEyLjU0LDUwLjgzLTI5LjE5LDE1LjU2LTI1Ljk4LDkuMjEtNjUuMTctMTYuNTctODIuNzJaTTUzOS4wMiwzNzUuMDNjMTYuMzguNzUsMzEuMzMsMTAuOTYsMzAuNzQsMjcuNDUtLjU4LDE2LjExLTE1LjUzLDI0LjcxLTMyLjA5LDI0LjcxbC0xMDIuNjktLjA0LS4wOS01Mi4xM2gxMDQuMTNaTTU3Ny41OSw0OTdjLTEuNjgsNS4xNS03LjcyLDExLjc4LTE1Ljc0LDExLjhsLTEyNi44OC4xOS0uMDktNDMuMTMsMTA0LjQyLS42M2MzLjA4LS4wMiw4LjI1LS4wOCwxMS4zMy0uMDUsMTEuNC4xLDEzLjUzLjE1LDE5Ljg5LDQuNjUuMjQuMTcuNDcuMzQuNy41MSw2LjE0LDQuNyw4LjkzLDE4Ljg5LDYuMzksMjYuNjZaIi8+CjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTg3OC4yOCwzMjkuNjRsLTMyLjIxLS4wNGMtMy45NiwwLTcuMTcsMy4yLTcuMTcsNy4xNmwtLjAyLDE0Mi42OGMuMTYsMy4yNy4xOCw1Ljc4LjAzLDguNTFsLTU5Ljk2LTY4Ljg5LTY0Ljk0LTc0LjEyYy01Ljc0LTYuNTUtMTEuODgtMTEuOTUtMjAuNDYtMTQuMjItOS40OC0yLjUtMTkuMy0uNjEtMjYuOTcsNS40OS02Ljg1LDUuNDUtMTEuMDgsMTMuNzUtMTEuMSwyMy42N2wtLjAzLDE5NC43NywzMi4yMi4wMmM4LjA5LDAsMTQuNjUtNi41NiwxNC42NS0xNC42NWwtLjA1LTEyNy4zMi0uNDktMTQuNzQsNjAuNzgsNjkuMjIsNjUuMjIsNzQuODNjMTIuNjksMTQuNTYsMzMuNiwxNy44NCw0OC41LDQuMSw2LjE5LTUuNzEsOC4zNC0xMy4zNSw5LjE4LTIxLjcydi0xODcuNTljLS4wMS0zLjk1LTMuMjEtNy4xNi03LjE3LTcuMTZaIi8+CjwvZz4KPC9zdmc+Cg==" alt="ABN Group" />
+  </div>
+
+</main>
+
+<script>
+function openAll(){document.querySelectorAll('details').forEach(function(d){if(!d.hasAttribute('data-was'))d.setAttribute('data-was',d.open?'1':'0');d.open=true;});}
+function restore(){document.querySelectorAll('details[data-was]').forEach(function(d){d.open=d.getAttribute('data-was')==='1';d.removeAttribute('data-was');});}
+/* PDF: abre los details y espera a que carguen todas las imágenes */
+function printDoc(){
+  openAll();
+  var pend=[].slice.call(document.images).filter(function(i){return !i.complete||!i.naturalWidth;});
+  var fired=false;function go(){if(fired)return;fired=true;setTimeout(function(){window.print();},120);}
+  if(!pend.length){go();return;}
+  var left=pend.length;function one(){if(--left<=0)go();}
+  pend.forEach(function(i){i.addEventListener('load',one);i.addEventListener('error',one);});
+  setTimeout(go,5000);
+}
+window.addEventListener('beforeprint',openAll);
+window.addEventListener('afterprint',restore);
+
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var top=document.getElementById('top'), prog=document.getElementById('prog');
+
+  /* Scroll suave a las anclas, sin librerías */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var id=a.getAttribute('href'), el=id.length>1&&document.querySelector(id);
+      if(!el)return; e.preventDefault();
+      var off=id==='#inicio'?-12:-76;
+      window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY+off,behavior:reduce?'auto':'smooth'});
+    });
+  });
+
+  /* Copiar código */
+  document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
+    var c=b.closest('.code').querySelector('pre').innerText;
+    var ok=function(){b.textContent='Copiado';setTimeout(function(){b.textContent='Copiar';},1600);};
+    var ko=function(){b.textContent='Seleccioná y copiá';setTimeout(function(){b.textContent='Copiar';},2200);};
+    if(navigator.clipboard)navigator.clipboard.writeText(c).then(ok,ko);else ko();
+  });});
+
+  /* Barra, progreso y menú según el scroll */
+  var navLinks=[].slice.call(document.querySelectorAll('.menu a'));
+  var navSecs=navLinks.map(function(l){return document.querySelector(l.getAttribute('href'));});
+  var blues=[].slice.call(document.querySelectorAll('[data-nav="blue"]'));
+  var ticking=false;
+  function frame(){
+    var vh=window.innerHeight, y=window.scrollY;
+    var h=document.documentElement.scrollHeight-vh;
+    prog.style.transform='scaleX('+(h>0?Math.min(1,y/h):0)+')';
+    var onBlue=blues.some(function(s){var r=s.getBoundingClientRect();return r.top<=38&&r.bottom>=38;});
+    top.classList.toggle('light',!onBlue);
+    var mark=y+vh*.35, act=-1;
+    navSecs.forEach(function(s,i){if(s&&s.offsetTop<=mark)act=i;});
+    navLinks.forEach(function(l,i){l.classList.toggle('on',i===act);});
+    ticking=false;
+  }
+  function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(frame);}}
+  window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll);frame();
+
+  /* Aparición */
+  var items=document.querySelectorAll('[data-r]');
+  if('IntersectionObserver' in window&&!reduce){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    items.forEach(function(el){io.observe(el);});
+  } else items.forEach(function(el){el.classList.add('in');});
+})();
+
+</script>
+</body>
+</html>

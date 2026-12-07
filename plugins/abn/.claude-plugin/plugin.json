@@ -1,0 +1,6 @@
+{
+  "name": "abn",
+  "description": "Documentos de ABN: una conversación para entender qué querés comunicar y un HTML de un solo archivo con el diseño de bloques de la casa, en ABN Group, ABN Digital, Hike o ABN Studio.",
+  "author": { "name": "ABN Group" },
+  "repository": "https://github.com/abn-digital/abn-documentos"
+}

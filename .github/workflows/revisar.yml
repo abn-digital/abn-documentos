@@ -1,0 +1,25 @@
+name: Revisar
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  ejemplos-y-zip:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Los cuatro ejemplos arman sin errores ni avisos
+        run: python3 -I scripts/armar-ejemplos.py
+      - name: Los ejemplos del repo están al día
+        run: git diff --exit-code -- ejemplos/
+      - name: El zip de la skill está al día
+        run: python3 -I scripts/empaquetar.py && git diff --exit-code -- dist/
+      - name: Los manifiestos son JSON válidos
+        run: |
+          for f in .claude-plugin/marketplace.json plugins/abn/.claude-plugin/plugin.json plugins/abn/skills/documento-abn/sistema/marcas.json; do
+            python3 -I -m json.tool "$f" > /dev/null
+          done

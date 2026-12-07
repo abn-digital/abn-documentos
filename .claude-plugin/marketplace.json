@@ -1,0 +1,12 @@
+{
+  "name": "abn-documentos",
+  "owner": { "name": "ABN Group" },
+  "description": "Skills de ABN para Claude. La primera arma documentos en HTML con el diseño de la casa y la marca de ABN Group, ABN Digital, Hike o ABN Studio.",
+  "plugins": [
+    {
+      "name": "abn",
+      "source": "./plugins/abn",
+      "description": "Documentos de ABN: una conversación para entender qué querés comunicar y un HTML de un solo archivo con el diseño de bloques de la casa."
+    }
+  ]
+}

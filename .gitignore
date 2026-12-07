@@ -1,0 +1,6 @@
+__pycache__/
+.DS_Store
+*-revision/
+*.pyc
+.env
+.env.*
