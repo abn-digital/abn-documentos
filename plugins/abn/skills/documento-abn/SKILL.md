@@ -153,7 +153,9 @@ Revisa que nada desborde de 390 a 1920 px, que el inicio entre en la primera pan
 cortado y que el PDF salga bien. Si no lo podés correr, decilo en la entrega.
 
 Antes de entregar, releé el documento entero con `escritura.md` en la mano: títulos con verbo, cada
-número con fuente, nada inventado, nada de relleno.
+número con fuente, nada inventado, nada de relleno. Si este plugin trae la skill `unslop` (la carpeta
+`../unslop/` al lado de esta), leé su `SKILL.md` y aplicá sus reglas al texto: están en inglés, pero
+casi todas valen igual en castellano.
 
 ## Paso 6. Entregá e iterá
 
