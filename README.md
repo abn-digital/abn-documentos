@@ -97,3 +97,10 @@ la tipografía del sistema.
 4. Abrí un pull request. La revisión del repo arma los ejemplos y chequea que estén al día con el zip.
 
 Las marcas y los logos son de ABN Group: usalos solo en documentos de ABN.
+
+## Seguridad del repo
+
+Dependabot está activo para las alertas y los PRs de seguridad, y mantiene al día la acción del
+workflow. El secret scanning y la push protection están apagados: los fija la configuración de seguridad
+de la organización `abn-digital` y solo un owner de la organización los puede prender para este repo.
+Mientras tanto, `armar.py` frena si un documento trae algo con forma de credencial.
