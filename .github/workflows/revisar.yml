@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Los cuatro ejemplos arman sin errores ni avisos
+      - name: Los ejemplos arman sin errores ni avisos
         run: python3 -I scripts/armar-ejemplos.py
       - name: Los ejemplos del repo están al día
         run: git diff --exit-code -- ejemplos/
@@ -20,6 +20,10 @@ jobs:
         run: python3 -I scripts/empaquetar.py && git diff --exit-code -- dist/
       - name: Los manifiestos son JSON válidos
         run: |
-          for f in .claude-plugin/marketplace.json plugins/abn/.claude-plugin/plugin.json plugins/abn/skills/documento-abn/sistema/marcas.json; do
+          for f in .claude-plugin/marketplace.json plugins/abn/.claude-plugin/plugin.json plugins/abn/skills/documento-abn/sistema/marcas.json plugins/abn/skills/presentacion-abn/sistema/marcas.json plugins/abn/skills/presentacion-abn/sistema/mapas.json; do
             python3 -I -m json.tool "$f" > /dev/null
           done
+      - name: Las dos skills tienen los mismos logos y colores
+        run: |
+          diff -r plugins/abn/skills/documento-abn/sistema/logos plugins/abn/skills/presentacion-abn/sistema/logos
+          cmp plugins/abn/skills/documento-abn/sistema/marcas.json plugins/abn/skills/presentacion-abn/sistema/marcas.json
