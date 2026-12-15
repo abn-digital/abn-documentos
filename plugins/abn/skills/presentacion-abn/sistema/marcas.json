@@ -1,0 +1,79 @@
+{
+  "abn-group": {
+    "nombre": "ABN Group",
+    "logo_bloque": "logos/abn-group-claro.svg",
+    "logo_claro": "logos/abn-group-oscuro.svg",
+    "favicon": {
+      "isotipo": "#002FA1"
+    },
+    "pie": "© {anio} ABN Group",
+    "tokens": {}
+  },
+  "abn-digital": {
+    "nombre": "ABN Digital",
+    "logo_bloque": "logos/abn-digital-claro.svg",
+    "logo_claro": "logos/abn-digital-oscuro.svg",
+    "favicon": {
+      "isotipo": "#16765A"
+    },
+    "pie": "© {anio} ABN Digital",
+    "tokens": {
+      "--blue": "#16122B",
+      "--blue-d": "#06020F",
+      "--blue-l": "#5379D1",
+      "--blue-t": "#16765A",
+      "--hot": "#16765A",
+      "--blue-50": "#EAF6F1",
+      "--blue-100": "#CFEBDF",
+      "--ink": "#14131F",
+      "--ink-2": "#4A4857",
+      "--gray": "#62606F",
+      "--line": "#E6E5EC",
+      "--bg-2": "#F6F6F9",
+      "--glow-a": "rgba(58,189,150,.62)",
+      "--glow-b": "rgba(83,121,209,.5)",
+      "--cal-1": "#CFEBDF",
+      "--cal-2": "#F3DDAE",
+      "--cal-3": "#DCE4F7"
+    }
+  },
+  "hike": {
+    "nombre": "Hike by ABN",
+    "logo_bloque": "logos/hike-claro.svg",
+    "logo_claro": "logos/hike-oscuro.svg",
+    "logo_clase": "hk",
+    "favicon": {
+      "archivo": "logos/hike-favicon.png"
+    },
+    "pie": "© {anio} Hike The Cloud",
+    "tokens": {}
+  },
+  "abn-studio": {
+    "nombre": "ABN Studio",
+    "logo_bloque": "logos/abn-studio-claro.svg",
+    "logo_claro": "logos/abn-studio-oscuro.svg",
+    "favicon": {
+      "isotipo": "#E0661B"
+    },
+    "pie": "© {anio} ABN Studio",
+    "tokens": {
+      "--blue": "#1F1D1C",
+      "--blue-d": "#0B0C10",
+      "--blue-l": "#F5822A",
+      "--blue-t": "#AD4A0A",
+      "--hot": "#B85310",
+      "--blue-50": "#FDF1E8",
+      "--blue-100": "#F9DCC6",
+      "--ink": "#1A1715",
+      "--ink-2": "#4F4843",
+      "--gray": "#6A625C",
+      "--line": "#ECE6E1",
+      "--bg-2": "#F8F5F2",
+      "--glow-a": "rgba(247,126,43,.8)",
+      "--glow-b": "rgba(255,146,62,.42)",
+      "--cal-1": "#F9DCC6",
+      "--cal-2": "#DCE4F2",
+      "--cal-3": "#CDEBD9"
+    }
+  }
+}

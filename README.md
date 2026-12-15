@@ -1,7 +1,11 @@
 # Documentos ABN
 
-Una skill de Claude para que cualquiera en ABN arme documentos claros y lindos, con el diseño de bloques
-de la casa y el logo de **ABN Group**, **ABN Digital**, **Hike** o **ABN Studio**.
+Skills de Claude para que cualquiera en ABN arme documentos y presentaciones claros y lindos, con el
+diseño de la casa y el logo de **ABN Group**, **ABN Digital**, **Hike** o **ABN Studio**.
+
+- **documento-abn**: documentos de bloques que se leen de arriba hacia abajo.
+- **presentacion-abn**: presentaciones de slides de 16:9 con portada, cifras, gráficos, mapas, equipos
+  con fotos, escenarios y cierre.
 
 Le contás a Claude qué querés comunicar. Primero te pregunta la marca y después conversa con vos hasta
 entender para quién es, qué tiene que pasar después de leerlo y cuál es el mensaje en una frase. Te
@@ -14,6 +18,12 @@ por mail y se descarga en PDF.
 [Hike](https://abn-digital.github.io/abn-documentos/ejemplos/hike.html) ·
 [ABN Studio](https://abn-digital.github.io/abn-documentos/ejemplos/abn-studio.html)
 
+**Presentaciones**, el catálogo de slides con cada marca (flechas para pasar, F para pantalla completa):
+[ABN Group](https://abn-digital.github.io/abn-documentos/ejemplos/presentacion-abn-group.html) ·
+[ABN Digital](https://abn-digital.github.io/abn-documentos/ejemplos/presentacion-abn-digital.html) ·
+[Hike](https://abn-digital.github.io/abn-documentos/ejemplos/presentacion-hike.html) ·
+[ABN Studio](https://abn-digital.github.io/abn-documentos/ejemplos/presentacion-abn-studio.html)
+
 ## Instalarla
 
 ### En claude.ai o en la app de Claude
@@ -25,8 +35,9 @@ por mail y se descarga en PDF.
 No hace falta cuenta de GitHub. La skill necesita que tu cuenta tenga habilitada la ejecución de código
 y la creación de archivos; si no aparece, pedíselo a quien administra Claude en ABN.
 
-Si preferís subirlas a mano, bajá [`dist/documento-abn.zip`](dist/documento-abn.zip) y
-[`dist/unslop.zip`](dist/unslop.zip) y subilos en **Customize → Skills → Upload a skill**.
+Si preferís subirlas a mano, bajá [`dist/documento-abn.zip`](dist/documento-abn.zip),
+[`dist/presentacion-abn.zip`](dist/presentacion-abn.zip) y [`dist/unslop.zip`](dist/unslop.zip) y subilos
+en **Customize → Skills → Upload a skill**.
 
 ### En Claude Code, con un prompt
 
@@ -42,9 +53,9 @@ Después confirmá con `claude plugin list` que "abn@abn-documentos" quedó inst
 cierre y vuelva a abrir Claude Code para que cargue las skills.
 ```
 
-Claude te pide permiso para correr el comando: aceptalo. Cuando reabras Claude Code, la skill de
-documentos se usa con tus palabras ("armá un documento para…") o con `/abn:documento-abn`, y la de
-prosa con `/abn:unslop`.
+Claude te pide permiso para correr el comando: aceptalo. Cuando reabras Claude Code, las skills se usan
+con tus palabras ("armá un documento para…", "armá una presentación de…") o con `/abn:documento-abn`,
+`/abn:presentacion-abn` y `/abn:unslop`.
 
 Si preferís hacerlo a mano, son dos comandos dentro de Claude Code:
 
@@ -75,6 +86,16 @@ Pedí un documento como se lo pedirías a alguien del equipo, y pegá o adjuntá
 Sirve para comunicados, políticas y procesos, guías paso a paso, calendarios y planes, informes y
 recaps, propuestas de proyecto, onboarding y documentos técnicos.
 
+Para una presentación, lo mismo:
+
+> Armá una presentación de 10 slides para contarle al directorio el plan del año que viene. Te paso los números.
+
+> Pasá este documento a slides para la reunión del jueves, con el equipo y el mapa de dónde estamos.
+
+Antes de diseñar, Claude te muestra el guion: un titular por slide. Cuando lo aprobás, arma el HTML,
+saca una captura de cada slide y el PDF, y te dice si algo se sale de la slide. El HTML se pasa con las
+flechas y se proyecta en pantalla completa con F.
+
 ## Qué hay en el repo
 
 ```
@@ -88,10 +109,17 @@ plugins/abn/                         El plugin "abn".
     scripts/armar.py                 Arma el documento final y lo revisa. Solo Python 3.
     scripts/revisar.py               Revisión visual opcional con Playwright.
     sistema/                         CSS, JS, logos y colores de cada marca.
-ejemplos/                            La guía armada con cada marca.
+  skills/presentacion-abn/
+    SKILL.md                         Cómo conversa y arma la presentación.
+    componentes.md                   Catálogo de slides y componentes con su HTML.
+    ejemplo/catalogo.contenido.html  Las 22 slides del catálogo, con datos inventados.
+    scripts/armar.py                 Arma la presentación: gráficos, mapas, fotos, visor. Solo Python 3.
+    scripts/revisar.py               Capturas por slide, PDF y aviso de lo que se sale. Usa Chrome.
+    sistema/                         CSS, JS, logos, colores, mapas y siluetas de personas.
   skills/unslop/                     Reglas para sacarle a un texto las marcas de piloto automático.
+ejemplos/                            La guía y el catálogo de slides armados con cada marca.
 dist/                                Un zip por skill, para subirlas a mano.
-scripts/                             Armado de los ejemplos y de los zips.
+scripts/                             Armado de los ejemplos y de los zips, y generador de los mapas.
 ```
 
 ## Cómo funciona por adentro
@@ -105,16 +133,31 @@ plantilla o estilos que rompen el PDF.
 El documento final no carga nada de afuera salvo la tipografía, de Google Fonts. Sin internet se ve con
 la tipografía del sistema.
 
+La presentación funciona igual: Claude escribe una `<section class="slide">` por slide con los
+componentes de `componentes.md`, y `armar.py` agrega el visor (flechas, pantalla completa, `#n` en la
+URL), el pie con el logo, las animaciones de entrada, los gráficos de barras y columnas en SVG, los
+mapas y las fotos. Los gráficos y los mapas se escriben como JSON adentro de la slide.
+
+Los mapas (mundo y América) salen de [Natural Earth](https://www.naturalearthdata.com/), de dominio
+público, en la versión de [`world-atlas`](https://github.com/topojson/world-atlas). Se regeneran con
+`scripts/mapas.mjs`; las instrucciones están al principio del archivo. Las personas del catálogo son
+siluetas: en una presentación real van las fotos del equipo, que quedan adentro del HTML.
+
 ## Mejorarla
 
 1. Cambiá lo que haga falta: los bloques en `sistema/base.css` y `bloques.md`, los colores en
    `sistema/marcas.json`, la conversación en `SKILL.md`.
-2. Corré `python3 scripts/armar-ejemplos.py` y mirá los cuatro ejemplos. Si tenés Playwright, también
-   `python3 plugins/abn/skills/documento-abn/scripts/revisar.py ejemplos/abn-group.html`.
+2. Corré `python3 scripts/armar-ejemplos.py` y mirá los ejemplos. Si tenés Playwright, también
+   `python3 plugins/abn/skills/documento-abn/scripts/revisar.py ejemplos/abn-group.html`. Para las
+   presentaciones, con Chrome instalado:
+   `python3 plugins/abn/skills/presentacion-abn/scripts/revisar.py ejemplos/presentacion-abn-group.html`.
 3. Corré `python3 scripts/empaquetar.py` para actualizar el zip.
 4. Abrí un pull request. La revisión del repo arma los ejemplos y chequea que estén al día con el zip.
 
-Las marcas y los logos son de ABN Group: usalos solo en documentos de ABN.
+Los logos y `marcas.json` están copiados en las dos skills, porque cada una se instala sola. Si cambiás
+uno, cambiá el otro: la revisión del repo chequea que sean iguales.
+
+Las marcas y los logos son de ABN Group: usalos solo en documentos y presentaciones de ABN.
 
 ## Skills de terceros
 
@@ -129,4 +172,5 @@ internet. Para actualizarla, se lee el cambio entero antes de copiarlo.
 Dependabot está activo para las alertas y los PRs de seguridad, y mantiene al día la acción del
 workflow. El secret scanning y la push protection están apagados: los fija la configuración de seguridad
 de la organización `abn-digital` y solo un owner de la organización los puede prender para este repo.
-Mientras tanto, `armar.py` frena si un documento trae algo con forma de credencial.
+Mientras tanto, los dos `armar.py` frenan si un documento o una presentación traen algo con forma de
+credencial.

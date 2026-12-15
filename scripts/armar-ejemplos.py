@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Arma la guía de ejemplo con cada una de las cuatro marcas, en ejemplos/[marca].html.
+"""Arma los ejemplos con cada una de las cuatro marcas: la guía en ejemplos/[marca].html y el catálogo de
+slides en ejemplos/presentacion-[marca].html.
 
     python3 scripts/armar-ejemplos.py
 
@@ -12,27 +13,30 @@ import tempfile
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-SKILL = RAIZ / "plugins" / "abn" / "skills" / "documento-abn"
-FUENTE = SKILL / "ejemplo" / "guia.contenido.html"
+SKILLS = RAIZ / "plugins" / "abn" / "skills"
+# (skill, contenido de ejemplo, prefijo del archivo, argumentos extra)
+EJEMPLOS = [("documento-abn", "ejemplo/guia.contenido.html", "", []),
+            ("presentacion-abn", "ejemplo/catalogo.contenido.html", "presentacion-", ["--ejemplo"])]
 MARCAS = ["abn-group", "abn-digital", "hike", "abn-studio"]
 
 
 def main():
-    texto = FUENTE.read_text(encoding="utf-8")
     (RAIZ / "ejemplos").mkdir(exist_ok=True)
     mal = False
-    for marca in MARCAS:
-        con_marca = re.sub(r'<meta name="marca" content="[^"]*">', f'<meta name="marca" content="{marca}">', texto, count=1)
-        with tempfile.TemporaryDirectory() as tmp:
-            entrada = Path(tmp) / f"{marca}.contenido.html"
-            entrada.write_text(con_marca, encoding="utf-8")
-            salida = RAIZ / "ejemplos" / f"{marca}.html"
-            r = subprocess.run([sys.executable, "-I", str(SKILL / "scripts" / "armar.py"), str(entrada), "-o", str(salida)],
-                               capture_output=True, text=True)
-        print(r.stdout.strip() or r.stderr.strip())
-        if r.returncode != 0 or "  · " in r.stdout:
-            mal = True
-            print(r.stderr.strip())
+    for skill, fuente, prefijo, extra in EJEMPLOS:
+        texto = (SKILLS / skill / fuente).read_text(encoding="utf-8")
+        for marca in MARCAS:
+            con_marca = re.sub(r'<meta name="marca" content="[^"]*">', f'<meta name="marca" content="{marca}">', texto, count=1)
+            with tempfile.TemporaryDirectory() as tmp:
+                entrada = Path(tmp) / f"{prefijo}{marca}.contenido.html"
+                entrada.write_text(con_marca, encoding="utf-8")
+                salida = RAIZ / "ejemplos" / f"{prefijo}{marca}.html"
+                r = subprocess.run([sys.executable, "-I", str(SKILLS / skill / "scripts" / "armar.py"), str(entrada), "-o", str(salida)] + extra,
+                                   capture_output=True, text=True)
+            print(r.stdout.strip() or r.stderr.strip())
+            if r.returncode != 0 or "  · " in r.stdout:
+                mal = True
+                print(r.stderr.strip())
     sys.exit(1 if mal else 0)
 
 
