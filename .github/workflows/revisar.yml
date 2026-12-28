@@ -18,6 +18,11 @@ jobs:
         run: git diff --exit-code -- ejemplos/
       - name: El zip de la skill está al día
         run: python3 -I scripts/empaquetar.py && git diff --exit-code -- dist/
+      - name: La copia de las skills en sistema/ está al día
+        run: |
+          python3 -I scripts/armar-sistema.py
+          git status --porcelain -- sistema/
+          test -z "$(git status --porcelain -- sistema/)"
       - name: Los manifiestos son JSON válidos
         run: |
           for f in .claude-plugin/marketplace.json plugins/abn/.claude-plugin/plugin.json plugins/abn/skills/documento-abn/sistema/marcas.json plugins/abn/skills/presentacion-abn/sistema/marcas.json plugins/abn/skills/presentacion-abn/sistema/mapas.json; do

@@ -24,6 +24,22 @@ por mail y se descarga en PDF.
 [Hike](https://abn-digital.github.io/abn-documentos/ejemplos/presentacion-hike.html) ·
 [ABN Studio](https://abn-digital.github.io/abn-documentos/ejemplos/presentacion-abn-studio.html)
 
+## Sin instalar nada
+
+Cualquier Claude con ejecución de código puede usar las skills sin el plugin y sin entrar al repo. Pegale
+este mensaje y cambiá la última frase por lo que querés armar:
+
+```
+Leé https://abn-digital.github.io/abn-documentos/sistema/llms.txt y seguí sus instrucciones.
+Quiero armar un documento con el diseño de ABN para contarle al equipo cómo se piden las vacaciones.
+```
+
+[`sistema/llms.txt`](https://abn-digital.github.io/abn-documentos/sistema/llms.txt) le dice qué leer y
+cómo armar la carpeta de la skill: clona el repo, baja el zip o, si su entorno no tiene internet, copia
+cada archivo desde `sistema/`, donde están todos en texto. La portada para personas está en
+[`/sistema/`](https://abn-digital.github.io/abn-documentos/sistema/). Todo `sistema/` lo genera
+`scripts/armar-sistema.py`: si cambiás una skill, correlo y commiteá el resultado.
+
 ## Instalarla
 
 ### En claude.ai o en la app de Claude
@@ -119,7 +135,8 @@ plugins/abn/                         El plugin "abn".
   skills/unslop/                     Reglas para sacarle a un texto las marcas de piloto automático.
 ejemplos/                            La guía y el catálogo de slides armados con cada marca.
 dist/                                Un zip por skill, para subirlas a mano.
-scripts/                             Armado de los ejemplos y de los zips, y generador de los mapas.
+sistema/                             Las skills en texto y la guía para usarlas sin instalar nada.
+scripts/                             Armado de los ejemplos, los zips y sistema/, y generador de los mapas.
 ```
 
 ## Cómo funciona por adentro
