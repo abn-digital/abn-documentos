@@ -1,0 +1,469 @@
+<!-- Catálogo de componentes de las presentaciones ABN: una slide por componente. Todo el contenido es de ejemplo.
+     Se arma con: python3 scripts/armar.py ejemplo/catalogo.contenido.html -o catalogo.html --ejemplo -->
+<meta name="marca" content="abn-group">
+<meta name="titulo" content="Presentaciones ABN">
+<meta name="descripcion" content="El catálogo de componentes para armar presentaciones con el diseño de ABN.">
+
+<section class="slide oscura portada" data-nombre="Portada">
+  <div class="globo"></div>
+  <p class="lab" data-r>Catálogo de componentes</p>
+  <h1 data-r>Presentaciones ABN</h1>
+  <p class="subtitulo" data-r>Slides de 16:9 con el diseño de la casa</p>
+  <div class="cuerpo">
+    <div class="portada-datos" data-r>
+      <div><b>1600×900</b><span>El lienzo de cada slide</span><em>Se escala a cualquier pantalla</em></div>
+      <div><b>22</b><span>Slides de ejemplo</span><em>Una por componente</em></div>
+      <div><b>1</b><span>Archivo HTML</span><em>Y el PDF, una slide por página</em></div>
+    </div>
+    <p class="para" data-r>Todo el contenido de este catálogo es de ejemplo.</p>
+  </div>
+</section>
+
+<section class="slide oscura" data-nombre="Índice">
+  <p class="lab" data-r>Índice</p>
+  <h2 data-r><em>Diez familias de componentes</em> para armar cualquier presentación.</h2>
+  <div class="cuerpo">
+    <ol class="agenda" style="--filas:5" data-r>
+      <li><span>01</span>Portada e índice</li>
+      <li><span>02</span>Cifras y grillas</li>
+      <li><span>03</span>Mapas de América y del mundo</li>
+      <li><span>04</span>Personas con foto</li>
+      <li><span>05</span>Tarjetas y opciones</li>
+      <li><span>06</span>Listas, pasos y flujo</li>
+      <li><span>07</span>Tablas y escenarios</li>
+      <li><span>08</span>Gráficos de barras y de columnas</li>
+      <li><span>09</span>Años y objetivos</li>
+      <li><span>10</span>Cierre y próximos pasos</li>
+    </ol>
+  </div>
+</section>
+
+<section class="slide" data-nombre="Cifra y grilla">
+  <header>
+    <p class="lab" data-r>Cifra y grilla</p>
+    <h2 data-r><em>Una cifra grande</em> cuando el número es el mensaje.</h2>
+  </header>
+  <div class="cifra" data-r>
+    <div><b>4</b><span>marcas</span></div>
+    <div><b>22</b><span>slides de ejemplo</span></div>
+  </div>
+  <div class="cuerpo">
+    <div class="grilla">
+      <div data-r><span class="n">01</span><b>ABN Group</b><span>Azul cobalto. Para lo institucional y lo de todo el grupo.</span></div>
+      <div data-r><span class="n">02</span><b>ABN Digital</b><span>Índigo, con brillos verdes y azules.</span></div>
+      <div data-r><span class="n">03</span><b>Hike</b><span>Azul cobalto, con el logo de Hike by ABN.</span></div>
+      <div data-r><span class="n">04</span><b>ABN Studio</b><span>Carbón, con brillos naranjas.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide con-mapa" data-nombre="Mapa de América">
+  <figure class="mapa" data-mapa="america" data-r>
+    <script type="application/json">
+      {"unidad": "cliente,clientes", "activo": "BR", "rangos": [2, 5, 8],
+       "valores": {"BR": 10, "CO": 8, "CL": 6, "MX": 5, "AR": 4, "PE": 3, "US": 3, "EC": 2, "UY": 2, "PA": 1, "CR": 1, "GT": 1, "PY": 1, "BO": 1}}
+    </script>
+    <template data-pais="BR"><ul><li><b>Retail</b></li><li><b>Banca</b></li><li><b>Seguros</b></li><li><b>Educación</b></li><li><b>Viajes</b></li><li><b>Consumo masivo</b></li><li><b>Telecomunicaciones</b></li><li><b>Salud</b></li><li><b>Fintech</b></li><li><b>Energía</b></li></ul></template>
+    <template data-pais="CO"><ul><li><b>Retail</b></li><li><b>Banca</b></li><li><b>Educación</b></li><li><b>Seguros</b></li><li><b>Salud</b></li><li><b>Viajes</b></li><li><b>Fintech</b></li><li><b>Consumo masivo</b></li></ul></template>
+    <template data-pais="CL"><ul><li><b>Banca</b></li><li><b>Retail</b></li><li><b>Seguros</b></li><li><b>Salud</b></li><li><b>Educación</b></li><li><b>Energía</b></li></ul></template>
+  </figure>
+  <div class="mapa-leyenda" data-r></div>
+  <div class="mapa-texto">
+    <header>
+      <p class="lab" data-r>Mapa de América</p>
+      <h2 data-r><em>Cada país, un tono</em> según cuánto pesa.</h2>
+      <p class="lead" data-r>Pasá el cursor por un país o tocá su nombre. Los números son de ejemplo.</p>
+    </header>
+    <div class="mapa-panel" data-r></div>
+    <div class="mapa-chips" data-r></div>
+  </div>
+</section>
+
+<section class="slide" data-nombre="Mapamundi">
+  <header>
+    <p class="lab" data-r>Mapamundi</p>
+    <h2 data-r><em>El mundo entero</em> cuando la historia cruza regiones.</h2>
+  </header>
+  <div class="cuerpo">
+    <div class="con-mundo">
+      <figure class="mapa" data-mapa="mundo" data-r>
+        <script type="application/json">
+          {"unidad": "equipo,equipos", "activo": "AU", "rangos": [1, 2, 4],
+           "valores": {"US": 5, "GB": 4, "DE": 3, "JP": 2, "AU": 2, "BR": 2, "IN": 1, "ZA": 1, "MX": 1, "ES": 1, "FR": 1, "CA": 1}}
+        </script>
+      </figure>
+      <div class="con-mundo-lado">
+        <div class="mapa-panel" data-r></div>
+        <div class="mapa-leyenda" data-r></div>
+        <div class="mapa-chips" data-r></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide ancha" data-nombre="Equipo">
+  <header>
+    <p class="lab" data-r>Equipo con fotos</p>
+    <h2 data-r><em>Quién lidera</em> cada área, con su foto.</h2>
+  </header>
+  <div class="cuerpo">
+    <p class="rotulo" data-r>Dirección</p>
+    <div class="lideres">
+      <div class="persona grande" data-r><span class="av" data-foto="persona-1"></span><div><p class="de">Región norte</p><b>Nombre Apellido</b><p class="det">Dirección comercial</p></div></div>
+      <div class="persona grande" data-r><span class="av" data-foto="persona-2"></span><div><p class="de">Región centro</p><b>Nombre Apellido</b><p class="det">Dirección de operaciones</p></div></div>
+      <div class="persona grande destacada" data-r><span class="av" data-foto="persona-3"></span><div><p class="de">Región sur</p><b>Nombre Apellido</b><p class="det">La destacada lleva un anillo de color</p></div></div>
+    </div>
+    <p class="rotulo" data-r>Áreas</p>
+    <div class="personas-grilla">
+      <div class="persona" data-r><span class="av" data-foto="persona-4"></span><div><b>Nombre Apellido</b><p class="rol">Tecnología</p></div></div>
+      <div class="persona" data-r><span class="av" data-foto="persona-5"></span><div><b>Nombre Apellido</b><p class="rol">Finanzas</p></div></div>
+      <div class="persona" data-r><span class="av" data-foto="persona-6"></span><div><b>Nombre Apellido</b><p class="rol">Personas</p></div></div>
+      <div class="persona" data-r><span class="av" data-foto="persona-2"></span><div><b>Nombre Apellido</b><p class="rol">Producto</p><p class="det">Con una línea más de detalle</p></div></div>
+      <div class="persona" data-r><span class="av" data-foto="persona-1"></span><div><b>Nombre Apellido</b><p class="rol">Datos</p></div></div>
+      <div class="persona" data-r><span class="av" data-foto="persona-4"></span><div><b>Nombre Apellido</b><p class="rol">Creatividad</p></div></div>
+      <div class="persona" data-r><span class="av">NA</span><div><b>Nombre Apellido</b><p class="rol">Sin foto: van las iniciales</p></div></div>
+      <div class="persona" data-r><span class="av" data-foto="persona-6"></span><div><b>Nombre Apellido</b><p class="rol">Ventas</p></div></div>
+      <div class="persona" data-r><span class="av" data-foto="persona-3"></span><div><b>Nombre Apellido</b><p class="rol">Estrategia</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-nombre="Cita y personas">
+  <header>
+    <p class="lab" data-r>Cita y personas</p>
+    <blockquote class="cita" data-r><p>“¿Quiénes llevan el proyecto?”</p></blockquote>
+    <h2 data-r><em>La pregunta arriba,</em> la respuesta abajo.</h2>
+  </header>
+  <div class="cuerpo">
+    <div class="grupos">
+      <div>
+        <p class="rotulo" data-r>Equipo del proyecto</p>
+        <div class="personas">
+          <div class="persona grande" data-r><span class="av" data-foto="persona-5"></span><div><b>Nombre Apellido</b><p class="rol">Lidera el proyecto</p></div></div>
+          <div class="persona grande" data-r><span class="av" data-foto="persona-1"></span><div><b>Nombre Apellido</b><p class="rol">Datos y medición</p></div></div>
+          <div class="persona grande" data-r><span class="av" data-foto="persona-4"></span><div><b>Nombre Apellido</b><p class="rol">Diseño</p></div></div>
+        </div>
+      </div>
+      <div>
+        <p class="rotulo" data-r>Sponsors</p>
+        <div class="personas">
+          <div class="persona grande" data-r><span class="av" data-foto="persona-2"></span><div><b>Nombre Apellido</b><p class="rol">Dirección general</p></div></div>
+          <div class="persona grande" data-r><span class="av" data-foto="persona-6"></span><div><b>Nombre Apellido</b><p class="rol">Dirección comercial</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide gris" data-nombre="Tarjetas">
+  <header>
+    <p class="lab" data-r>Tarjetas</p>
+    <h2 data-r><em>Dos caminos,</em> lado a lado.</h2>
+  </header>
+  <div class="cuerpo">
+    <div class="tarjetas">
+      <article class="tarjeta" data-r>
+        <p class="etiqueta">Hoy</p>
+        <h3>El punto de partida</h3>
+        <div class="tarjeta-cifra"><b>120k</b><span>por mes, con lo que ya tenemos</span></div>
+        <p>La tarjeta clara cuenta cómo estamos. El número es de ejemplo.</p>
+      </article>
+      <article class="tarjeta destacada" data-r>
+        <p class="etiqueta">La propuesta</p>
+        <h3>Adónde vamos</h3>
+        <div class="tarjeta-cifra"><b>2,4M</b><span>en tres años, si se cumple el plan</span></div>
+        <p>La destacada lleva la apuesta, con el degradé de la marca.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-nombre="Titular y lista">
+  <div class="dividida">
+    <div class="dividida-izq">
+      <header>
+        <p class="lab" data-r>Titular y lista</p>
+        <h2 data-r><em>El argumento a la izquierda,</em> las razones a la derecha.</h2>
+        <p class="lead" data-r>Para defender una decisión con cuatro o cinco razones.</p>
+      </header>
+      <div>
+        <p class="rotulo" data-r>Qué pide cada formato</p>
+        <ol class="claves">
+          <li class="destacada" data-r><span>Presentación</span><b>Un titular por slide</b></li>
+          <li data-r><span>Documento</span><b>Un esquema por secciones</b></li>
+          <li data-r><span>Mail</span><b>Un mensaje y un pedido</b></li>
+        </ol>
+      </div>
+    </div>
+    <ol class="razones">
+      <li data-r><span class="n">01</span><div><h4>Un mensaje por slide</h4><p>El titular dice la conclusión, no el tema.</p></div></li>
+      <li data-r><span class="n">02</span><div><h4>Dos tonos en el titular</h4><p>La parte en color es la que tiene que quedar.</p></div></li>
+      <li data-r><span class="n">03</span><div><h4>Cada número con su fuente</h4><p>La fuente va en una nota, abajo de la slide.</p></div></li>
+      <li data-r><span class="n">04</span><div><h4>Una slide oscura cada tanto</h4><p>Marca los cambios de capítulo y el cierre.</p></div></li>
+      <li data-r><span class="n">05</span><div><h4>El guion antes que el diseño</h4><p>Primero la lista de titulares; después, las slides.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="slide ancha" data-nombre="Tabla">
+  <header>
+    <p class="lab" data-r>Tabla con totales</p>
+    <h2 data-r><em>Una tabla corta,</em> con el total abajo y los datos al costado.</h2>
+  </header>
+  <div class="cuerpo">
+    <div class="con-datos">
+      <table class="tabla" data-r>
+        <thead><tr><th>Línea</th><th>Por mes</th><th>Por año</th></tr></thead>
+        <tbody>
+          <tr><td><b>Línea A</b><small>Una nota corta, debajo del nombre</small></td><td>12k</td><td>144k</td></tr>
+          <tr><td><b>Línea B</b></td><td>8,5k</td><td>102k</td></tr>
+          <tr><td><b>Línea C</b><small>Estimado</small></td><td>6k</td><td>72k</td></tr>
+          <tr><td><b>Línea D</b></td><td>3,5k</td><td>42k</td></tr>
+        </tbody>
+        <tfoot><tr><td>Total</td><td>30k</td><td>360k</td></tr></tfoot>
+      </table>
+      <div class="datos">
+        <div data-r><b>360k</b><span>por año si todo sigue igual</span><em>30k por mes, sin crecer</em></div>
+        <div class="destacado" data-r><b>520k</b><span>por año con el plan</span><em>El dato destacado va en color</em></div>
+        <div class="texto" data-r><b>Por definir</b><span>Equipo y presupuesto</span><em>Un dato también puede ser texto</em></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide ancha" data-nombre="Barras">
+  <header>
+    <p class="lab" data-r>Barras y selector</p>
+    <h2 data-r><em>Una barra por fila;</em> los botones cambian el año.</h2>
+    <p class="lead" data-r>El selector muestra un panel por vez y en el PDF sale el primero. Los números son de ejemplo.</p>
+  </header>
+  <div class="cuerpo">
+    <div class="selector" data-r><button type="button" data-ver="2026" aria-pressed="true">2026</button><button type="button" data-ver="2027">2027</button></div>
+    <div data-panel="2026" data-r>
+      <figure class="grafico" data-tipo="barras">
+        <script type="application/json">
+          {"rotulo": "Revenue por región, en USD", "max": 2400000,
+           "series": [{"nombre": "Clientes actuales"}, {"nombre": "Clientes nuevos"}],
+           "filas": [
+             {"nombre": "Región norte", "valores": [1200000, 180000], "extra": "+15%"},
+             {"nombre": "Región centro", "valores": [820000, 90000], "extra": "+11%"},
+             {"nombre": "Región sur", "valores": [510000, 140000], "extra": "+27%", "destacada": true},
+             {"nombre": "Región este", "valores": [300000, 30000], "extra": "+10%"},
+             {"nombre": "Región oeste", "valores": [180000, 20000], "extra": "+11%"},
+             {"nombre": "Otros", "valores": [90000, 0], "extra": "0%"}]}
+        </script>
+      </figure>
+    </div>
+    <div data-panel="2027" hidden>
+      <figure class="grafico" data-tipo="barras">
+        <script type="application/json">
+          {"rotulo": "Revenue por región, en USD", "max": 2400000,
+           "series": [{"nombre": "Clientes actuales"}, {"nombre": "Clientes nuevos"}],
+           "filas": [
+             {"nombre": "Región norte", "valores": [1380000, 300000], "extra": "+22%"},
+             {"nombre": "Región centro", "valores": [910000, 160000], "extra": "+18%"},
+             {"nombre": "Región sur", "valores": [650000, 420000], "extra": "+65%", "destacada": true},
+             {"nombre": "Región este", "valores": [330000, 60000], "extra": "+18%"},
+             {"nombre": "Región oeste", "valores": [200000, 40000], "extra": "+20%"},
+             {"nombre": "Otros", "valores": [90000, 10000], "extra": "+11%"}]}
+        </script>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="slide ancha" data-nombre="Columnas">
+  <header>
+    <p class="lab" data-r>Columnas y KPIs</p>
+    <h2 data-r><em>De 40k a 81,6k por mes</em> en un año.</h2>
+    <p class="lead" data-r>Columnas apiladas, una línea de referencia y los KPIs abajo. Los números son de ejemplo.</p>
+  </header>
+  <div class="cuerpo">
+    <figure class="grafico" data-tipo="columnas" data-r>
+      <script type="application/json">
+        {"rotulo": "Revenue por mes, en USD",
+         "etiquetas": ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"],
+         "series": [{"nombre": "Clientes actuales", "valores": [40000, 40800, 41600, 42400, 43300, 44200, 45000, 45900, 46900, 47800, 48800, 49700]},
+                    {"nombre": "Clientes nuevos", "valores": [0, 0, 0, 0, 12000, 13800, 15900, 18300, 21000, 24100, 27800, 31900]}],
+         "linea": {"valor": 25000, "texto": "Inversión, 25k por mes", "leyenda": "Inversión"}}
+      </script>
+    </figure>
+    <div class="kpis" data-r>
+      <div><span>Revenue del año</span><b>701,2k</b></div>
+      <div><span>Clientes actuales</span><b>536,4k</b></div>
+      <div><span>Clientes nuevos</span><b>164,8k</b><small>Desde mayo</small></div>
+      <div><span>Por mes en diciembre</span><b>81,6k</b></div>
+      <div><span>Inversión</span><b>300k</b><small>25k por mes</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide oscura" data-nombre="Años">
+  <header>
+    <p class="lab" data-r>Años</p>
+    <h2 data-r><em>Un año por tarjeta</em> para contar la evolución.</h2>
+    <p class="lead" data-r>La etiqueta muestra cuánto crece contra el año anterior. Los números son de ejemplo.</p>
+  </header>
+  <div class="cuerpo">
+    <ol class="anios">
+      <li data-r><span class="k">2027</span><b>300k</b><p><strong>8,6%</strong> del total</p><small>Margen de 24k, 8%</small></li>
+      <li data-r><span class="k">2028</span><b>540k</b><p><strong>12,3%</strong> del total<span class="x">×1,8</span></p><small>Margen de 75,6k, 14%</small></li>
+      <li data-r><span class="k">2029</span><b>860k</b><p><strong>15,7%</strong> del total<span class="x">×1,6</span></p><small>Margen de 163,4k, 19%</small></li>
+      <li data-r><span class="k">2030</span><b>1,3M</b><p><strong>19%</strong> del total<span class="x">×1,5</span></p><small>Margen de 299k, 23%</small></li>
+    </ol>
+  </div>
+</section>
+
+<section class="slide" data-nombre="Columnas por año">
+  <header>
+    <p class="lab" data-r>Columnas apiladas</p>
+    <h2 data-r><em>La parte y el todo</em> en cuatro años.</h2>
+  </header>
+  <div class="cuerpo">
+    <figure class="grafico" data-tipo="columnas" data-r>
+      <script type="application/json">
+        {"rotulo": "Revenue por año, en USD",
+         "etiquetas": ["2027", "2028", "2029", "2030"],
+         "series": [{"nombre": "Línea nueva", "valores": [300000, 540000, 860000, 1300000], "estilo": "fuerte"},
+                    {"nombre": "Resto", "valores": [3200000, 3840000, 4610000, 5530000], "estilo": "gris"}],
+         "sub": ["Línea nueva 300k, 8,6%", "Línea nueva 540k, 12,3%", "Línea nueva 860k, 15,7%", "Línea nueva 1,3M, 19%"]}
+      </script>
+    </figure>
+  </div>
+</section>
+
+<section class="slide" data-nombre="Objetivos">
+  <header>
+    <p class="lab" data-r>Objetivos</p>
+    <h2 data-r><em>Los números</em> que nos proponemos.</h2>
+  </header>
+  <div class="cuerpo">
+    <div class="objetivos">
+      <div class="anio" data-r>2027</div>
+      <div data-r><b>300k</b><span>Revenue</span><em>De la línea nueva</em></div>
+      <div data-r><b>8,6%</b><span>del total</span><em>Sobre 3,5M</em></div>
+      <div data-r><b>24k</b><span>Margen</span><em>8% del revenue</em></div>
+      <div data-r><b>3</b><span>Clientes nuevos</span><em>El primero, en mayo</em></div>
+      <div class="anio sig" data-r>2030</div>
+      <div data-r><b>1,3M</b><span>Revenue</span><em>×4,3 contra 2027</em></div>
+      <div data-r><b>19%</b><span>del total</span><em>Sobre 6,83M</em></div>
+      <div data-r><b>299k</b><span>Margen</span><em>23% del revenue</em></div>
+      <div data-r><b>562k</b><span>Margen acumulado</span><em>De 2027 a 2030</em></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide ancha" data-nombre="Escenarios">
+  <header>
+    <p class="lab" data-r>Escenarios</p>
+    <h2 data-r><em>Tres ritmos,</em> con el plan en el medio.</h2>
+  </header>
+  <div class="cuerpo">
+    <table class="escenarios" data-r>
+      <thead><tr><th></th><th>Más lento<small>Ejemplo</small></th><th class="elegido">El plan<small>Base</small></th><th>Más rápido<small>Ejemplo</small></th></tr></thead>
+      <tbody>
+        <tr><td>Llega el primer cliente nuevo</td><td>Agosto</td><td class="elegido">Mayo</td><td>Marzo</td></tr>
+        <tr><td>Revenue de su primer mes</td><td>8k</td><td class="elegido">12k</td><td>15k</td></tr>
+        <tr><td>Crecimiento por año, después</td><td>×1,3</td><td class="elegido">×1,6</td><td>×1,9</td></tr>
+        <tr class="res corte"><td>Revenue del primer año</td><td>610k</td><td class="elegido">701,2k</td><td>790k</td></tr>
+        <tr class="res"><td>Por mes en diciembre</td><td>66k</td><td class="elegido">81,6k</td><td>98k</td></tr>
+        <tr class="res"><td>Revenue del cuarto año</td><td>1,3M</td><td class="elegido">2,9M</td><td>5,4M</td></tr>
+      </tbody>
+    </table>
+    <p class="nota" data-r>La nota de abajo dice de dónde salen los números. En este catálogo, todos son de ejemplo.</p>
+  </div>
+</section>
+
+<section class="slide gris" data-nombre="Pasos">
+  <header>
+    <p class="lab" data-r>Pasos</p>
+    <h2 data-r><em>Cinco pasos</em> para armar una presentación.</h2>
+  </header>
+  <div class="cuerpo">
+    <div class="pasos">
+      <div class="paso" data-r><div class="n">01</div><h4>La marca</h4><p>ABN Group, ABN Digital, Hike o ABN Studio.</p></div>
+      <div class="paso" data-r><div class="n">02</div><h4>El mensaje</h4><p>Para quién es y qué tiene que pasar después.</p></div>
+      <div class="paso" data-r><div class="n">03</div><h4>El guion</h4><p>Un titular por slide, antes de diseñar.</p></div>
+      <div class="paso" data-r><div class="n">04</div><h4>Las slides</h4><p>Un componente del catálogo para cada titular.</p></div>
+      <div class="paso" data-r><div class="n">05</div><h4>La revisión</h4><p>Capturas, desbordes y el PDF.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-nombre="Opciones">
+  <header>
+    <p class="lab" data-r>Opciones</p>
+    <h2 data-r><em>Cuatro opciones:</em> una elegida y una pendiente.</h2>
+  </header>
+  <div class="cuerpo">
+    <div class="opciones">
+      <div class="opcion llena" data-r><span>Sale siempre</span><b>HTML</b><p>Un archivo que se abre en cualquier navegador.</p></div>
+      <div class="opcion" data-r><span>Sale siempre</span><b>PDF</b><p>Una slide por página, para mandar por mail.</p></div>
+      <div class="opcion" data-r><span>Para revisar</span><b>Capturas</b><p>Una imagen por slide, para mirar todo junto.</p></div>
+      <div class="opcion pendiente" data-r><span>Todavía no</span><b>Google Slides</b><p>Hay que pasarlo a mano.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide ancha" data-nombre="Flujo">
+  <header>
+    <p class="lab" data-r>Flujo</p>
+    <h2 data-r><em>Quién hace cada parte,</em> hoy y con la propuesta.</h2>
+  </header>
+  <div class="cuerpo">
+    <div class="flujo">
+      <span></span><p class="et">01 · Pedido</p><i class="fl" aria-hidden="true"></i><p class="et">02 · Armado</p><i class="fl" aria-hidden="true"></i><p class="et">03 · Entrega</p>
+      <p class="fi" data-r>Hoy</p><div class="ca" data-r>Llega por mail o por Slack</div><i class="fl" aria-hidden="true"></i><div class="ca" data-r>Cada uno lo arma con su formato</div><i class="fl" aria-hidden="true"></i><div class="ca" data-r>Sale en PDF</div>
+      <p class="fi" data-r>Propuesta</p><div class="ca destacada" data-r>El equipo escribe el guion</div><i class="fl" aria-hidden="true"></i><div class="ca destacada" data-r>Claude arma las slides con el catálogo</div><i class="fl" aria-hidden="true"></i><div class="ca destacada" data-r>Sale en HTML y en PDF</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide gris" data-nombre="Antes y después">
+  <header>
+    <p class="lab" data-r>Antes y después</p>
+    <h2 data-r><em>Lo de hoy,</em> al lado de lo que proponemos.</h2>
+  </header>
+  <div class="cuerpo">
+    <div class="tarjetas">
+      <article class="tarjeta" data-r>
+        <p class="etiqueta">Hoy</p>
+        <h3>Cada presentación, de cero</h3>
+        <p>Cada uno arma la suya con su propio formato, y los colores y las tipografías cambian de una a otra.</p>
+      </article>
+      <article class="tarjeta destacada" data-r>
+        <p class="etiqueta">Con el catálogo</p>
+        <h3>El mismo diseño en todas</h3>
+        <ul class="lista">
+          <li>Las cuatro marcas, con sus colores y sus logos.</li>
+          <li>Gráficos y mapas que salen igual en el PDF.</li>
+          <li>Una revisión que avisa si algo se sale de la slide.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="slide oscura cierre" data-nombre="Cierre">
+  <p class="lab" data-r>Cierre</p>
+  <blockquote class="cita" data-r><p>“¿Lo usamos para la próxima presentación?”</p></blockquote>
+  <h2 data-r><em>Tres respuestas</em> posibles.</h2>
+  <div class="cuerpo">
+    <div class="respuestas grandes">
+      <div class="respuesta" data-r><span>Si la respuesta es</span><b>Sí</b><p>Es una buena respuesta.</p></div>
+      <div class="respuesta" data-r><span>Si la respuesta es</span><b>No</b><p>También sirve: decinos qué le falta.</p></div>
+      <div class="respuesta tachada" data-r><span>Si la respuesta es</span><b>No sé</b><p>Esa es la que no sirve.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide oscura cierre" data-nombre="Próximos pasos">
+  <p class="lab" data-r>Próximos pasos</p>
+  <h2 data-r><em>¿Qué hace falta</em> para arrancar?</h2>
+  <div class="cuerpo">
+    <div class="respuestas dos">
+      <div class="respuesta" data-r><span>01</span><b>El material</b><p>Notas, planillas o el mail con lo que hay que contar.</p></div>
+      <div class="respuesta" data-r><span>02</span><b>El mensaje</b><p>Qué tiene que pasar cuando termine la presentación.</p></div>
+    </div>
+  </div>
+</section>

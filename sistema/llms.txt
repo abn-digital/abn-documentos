@@ -1,0 +1,117 @@
+# Sistema de diseño de ABN para Claude
+
+Con este sistema armás documentos y presentaciones de ABN en un solo archivo HTML, con el diseño de la
+casa y el logo de ABN Group, ABN Digital, Hike o ABN Studio. Todo lo que hace falta está publicado acá:
+no se instala nada y no hace falta acceso al repositorio.
+
+Si sos Claude y alguien te pasó este link, seguí estos pasos.
+
+## 1. Elegí la skill
+
+- documento-abn: documentos de bloques que se leen de arriba hacia abajo. Comunicados, guías,
+  calendarios, informes, propuestas, auditorías y relevamientos.
+- presentacion-abn: presentaciones de slides de 16:9 para una reunión.
+
+Si no queda claro cuál quiere la persona, preguntale.
+
+## 2. Leé la skill entera antes de escribir
+
+Abrí el SKILL.md de la skill elegida y todos los archivos de su lista "Para leer", más abajo. El SKILL.md
+manda: seguilo paso a paso desde la primera pregunta, que es la marca. Leé también la skill unslop y
+aplicá sus reglas al texto antes de entregar.
+
+## 3. Prepará la carpeta de la skill
+
+El HTML final lo arma scripts/armar.py, con Python 3 y sin instalar nada. Si en tu entorno no podés
+ejecutar código, decile a la persona que active la ejecución de código y la creación de archivos en la
+configuración de Claude y que te vuelva a escribir.
+
+Probá en este orden y quedate con la primera opción que funcione:
+
+1. Cloná el repositorio, que es público y no pide usuario:
+
+       git clone --depth 1 https://github.com/abn-digital/abn-documentos.git
+
+   La skill queda en abn-documentos/plugins/abn/skills/[skill]/.
+
+2. Si no llegás a github.com, bajá el zip de la skill y descomprimilo:
+
+       https://abn-digital.github.io/abn-documentos/dist/documento-abn.zip
+       https://abn-digital.github.io/abn-documentos/dist/presentacion-abn.zip
+
+3. Si tu entorno no tiene salida a internet, armá la carpeta a mano. Abrí cada link de la lista "Para
+   guardar" y escribí el archivo con su contenido exacto, en la ruta que figura a la izquierda. En esta
+   página cada archivo lleva .txt al final del nombre: guardalo sin ese .txt. Los PNG están en base64:
+   decodificalos.
+
+## 4. Armá, revisá y entregá
+
+Seguí el SKILL.md: escribí [nombre].contenido.html, corré python3 scripts/armar.py sobre ese archivo,
+corregí los errores y los avisos, y entregá el .html como archivo para descargar.
+
+Así quedan, armados con cada marca:
+
+- Documento: https://abn-digital.github.io/abn-documentos/ejemplos/abn-group.html, abn-digital.html, hike.html y abn-studio.html
+- Presentación: https://abn-digital.github.io/abn-documentos/ejemplos/presentacion-abn-group.html, presentacion-abn-digital.html,
+  presentacion-hike.html y presentacion-abn-studio.html
+
+## Archivos
+
+### documento-abn
+Para leer:
+- SKILL.md: https://abn-digital.github.io/abn-documentos/sistema/documento-abn/SKILL.md.txt
+- bloques.md: https://abn-digital.github.io/abn-documentos/sistema/documento-abn/bloques.md.txt
+- ejemplo/guia.contenido.html: https://abn-digital.github.io/abn-documentos/sistema/documento-abn/ejemplo/guia.contenido.html.txt
+- escritura.md: https://abn-digital.github.io/abn-documentos/sistema/documento-abn/escritura.md.txt
+
+Para guardar en la carpeta de la skill:
+- scripts/armar.py: https://abn-digital.github.io/abn-documentos/sistema/documento-abn/scripts/armar.py.txt
+- scripts/revisar.py: https://abn-digital.github.io/abn-documentos/sistema/documento-abn/scripts/revisar.py.txt (opcional, para la revisión visual con Playwright o Chrome)
+- sistema/base.css: https://abn-digital.github.io/abn-documentos/sistema/documento-abn/sistema/base.css.txt
+- sistema/base.js: https://abn-digital.github.io/abn-documentos/sistema/documento-abn/sistema/base.js.txt
+- sistema/logos/abn-digital-claro.svg: https://abn-digital.github.io/abn-documentos/sistema/documento-abn/sistema/logos/abn-digital-claro.svg.txt (solo los dos de la marca elegida, según sistema/marcas.json)
+- sistema/logos/abn-digital-oscuro.svg: https://abn-digital.github.io/abn-documentos/sistema/documento-abn/sistema/logos/abn-digital-oscuro.svg.txt (solo los dos de la marca elegida, según sistema/marcas.json)
+- sistema/logos/abn-group-claro.svg: https://abn-digital.github.io/abn-documentos/sistema/documento-abn/sistema/logos/abn-group-claro.svg.txt (solo los dos de la marca elegida, según sistema/marcas.json)
+- sistema/logos/abn-group-oscuro.svg: https://abn-digital.github.io/abn-documentos/sistema/documento-abn/sistema/logos/abn-group-oscuro.svg.txt (solo los dos de la marca elegida, según sistema/marcas.json)
+- sistema/logos/abn-isotipo.svg: https://abn-digital.github.io/abn-documentos/sistema/documento-abn/sistema/logos/abn-isotipo.svg.txt (siempre)
+- sistema/logos/abn-studio-claro.svg: https://abn-digital.github.io/abn-documentos/sistema/documento-abn/sistema/logos/abn-studio-claro.svg.txt (solo los dos de la marca elegida, según sistema/marcas.json)
+- sistema/logos/abn-studio-oscuro.svg: https://abn-digital.github.io/abn-documentos/sistema/documento-abn/sistema/logos/abn-studio-oscuro.svg.txt (solo los dos de la marca elegida, según sistema/marcas.json)
+- sistema/logos/hike-claro.svg: https://abn-digital.github.io/abn-documentos/sistema/documento-abn/sistema/logos/hike-claro.svg.txt (solo los dos de la marca elegida, según sistema/marcas.json)
+- sistema/logos/hike-favicon.png: https://abn-digital.github.io/abn-documentos/sistema/documento-abn/sistema/logos/hike-favicon.png.base64.txt (solo con la marca Hike)
+- sistema/logos/hike-oscuro.svg: https://abn-digital.github.io/abn-documentos/sistema/documento-abn/sistema/logos/hike-oscuro.svg.txt (solo los dos de la marca elegida, según sistema/marcas.json)
+- sistema/marcas.json: https://abn-digital.github.io/abn-documentos/sistema/documento-abn/sistema/marcas.json.txt
+
+### presentacion-abn
+Para leer:
+- SKILL.md: https://abn-digital.github.io/abn-documentos/sistema/presentacion-abn/SKILL.md.txt
+- componentes.md: https://abn-digital.github.io/abn-documentos/sistema/presentacion-abn/componentes.md.txt
+- ejemplo/catalogo.contenido.html: https://abn-digital.github.io/abn-documentos/sistema/presentacion-abn/ejemplo/catalogo.contenido.html.txt
+
+Para guardar en la carpeta de la skill:
+- scripts/armar.py: https://abn-digital.github.io/abn-documentos/sistema/presentacion-abn/scripts/armar.py.txt
+- scripts/revisar.py: https://abn-digital.github.io/abn-documentos/sistema/presentacion-abn/scripts/revisar.py.txt (opcional, para la revisión visual con Playwright o Chrome)
+- sistema/logos/abn-digital-claro.svg: https://abn-digital.github.io/abn-documentos/sistema/presentacion-abn/sistema/logos/abn-digital-claro.svg.txt (solo los dos de la marca elegida, según sistema/marcas.json)
+- sistema/logos/abn-digital-oscuro.svg: https://abn-digital.github.io/abn-documentos/sistema/presentacion-abn/sistema/logos/abn-digital-oscuro.svg.txt (solo los dos de la marca elegida, según sistema/marcas.json)
+- sistema/logos/abn-group-claro.svg: https://abn-digital.github.io/abn-documentos/sistema/presentacion-abn/sistema/logos/abn-group-claro.svg.txt (solo los dos de la marca elegida, según sistema/marcas.json)
+- sistema/logos/abn-group-oscuro.svg: https://abn-digital.github.io/abn-documentos/sistema/presentacion-abn/sistema/logos/abn-group-oscuro.svg.txt (solo los dos de la marca elegida, según sistema/marcas.json)
+- sistema/logos/abn-isotipo.svg: https://abn-digital.github.io/abn-documentos/sistema/presentacion-abn/sistema/logos/abn-isotipo.svg.txt (siempre)
+- sistema/logos/abn-studio-claro.svg: https://abn-digital.github.io/abn-documentos/sistema/presentacion-abn/sistema/logos/abn-studio-claro.svg.txt (solo los dos de la marca elegida, según sistema/marcas.json)
+- sistema/logos/abn-studio-oscuro.svg: https://abn-digital.github.io/abn-documentos/sistema/presentacion-abn/sistema/logos/abn-studio-oscuro.svg.txt (solo los dos de la marca elegida, según sistema/marcas.json)
+- sistema/logos/hike-claro.svg: https://abn-digital.github.io/abn-documentos/sistema/presentacion-abn/sistema/logos/hike-claro.svg.txt (solo los dos de la marca elegida, según sistema/marcas.json)
+- sistema/logos/hike-favicon.png: https://abn-digital.github.io/abn-documentos/sistema/presentacion-abn/sistema/logos/hike-favicon.png.base64.txt (solo con la marca Hike)
+- sistema/logos/hike-oscuro.svg: https://abn-digital.github.io/abn-documentos/sistema/presentacion-abn/sistema/logos/hike-oscuro.svg.txt (solo los dos de la marca elegida, según sistema/marcas.json)
+- sistema/mapas.json: https://abn-digital.github.io/abn-documentos/sistema/presentacion-abn/sistema/mapas.json.txt (solo si la presentación lleva un mapa)
+- sistema/marcas.json: https://abn-digital.github.io/abn-documentos/sistema/presentacion-abn/sistema/marcas.json.txt
+- sistema/personas/persona-1.svg: https://abn-digital.github.io/abn-documentos/sistema/presentacion-abn/sistema/personas/persona-1.svg.txt (solo si la presentación usa siluetas de maqueta)
+- sistema/personas/persona-2.svg: https://abn-digital.github.io/abn-documentos/sistema/presentacion-abn/sistema/personas/persona-2.svg.txt (solo si la presentación usa siluetas de maqueta)
+- sistema/personas/persona-3.svg: https://abn-digital.github.io/abn-documentos/sistema/presentacion-abn/sistema/personas/persona-3.svg.txt (solo si la presentación usa siluetas de maqueta)
+- sistema/personas/persona-4.svg: https://abn-digital.github.io/abn-documentos/sistema/presentacion-abn/sistema/personas/persona-4.svg.txt (solo si la presentación usa siluetas de maqueta)
+- sistema/personas/persona-5.svg: https://abn-digital.github.io/abn-documentos/sistema/presentacion-abn/sistema/personas/persona-5.svg.txt (solo si la presentación usa siluetas de maqueta)
+- sistema/personas/persona-6.svg: https://abn-digital.github.io/abn-documentos/sistema/presentacion-abn/sistema/personas/persona-6.svg.txt (solo si la presentación usa siluetas de maqueta)
+- sistema/presentacion.css: https://abn-digital.github.io/abn-documentos/sistema/presentacion-abn/sistema/presentacion.css.txt
+- sistema/presentacion.js: https://abn-digital.github.io/abn-documentos/sistema/presentacion-abn/sistema/presentacion.js.txt
+
+### unslop
+Para leer:
+- SKILL.md: https://abn-digital.github.io/abn-documentos/sistema/unslop/SKILL.md.txt
+- LICENSE: https://abn-digital.github.io/abn-documentos/sistema/unslop/LICENSE.txt
